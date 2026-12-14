@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation Details | Ultrakey</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #536dfe;
+            --primary-dark: #4056df;
+            --sidebar: #111c35;
+            --background: #f5f7fc;
+            --text: #18243a;
+            --muted: #8490a5;
+            --border: #edf0f6;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--sidebar);
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 42px;
+            padding-left: 5px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #536dfe, #8260ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .brand-name span { color: #7187ff; }
+
+        .nav-heading {
+            color: #78849c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin: 0 0 12px 12px;
+        }
+
+        .sidebar a {
+            color: #aab4c8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .sidebar a i { font-size: 16px; }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,.07);
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: linear-gradient(110deg, #536dfe, #6754df);
+            box-shadow: 0 5px 15px rgba(83,109,254,.2);
+        }
+
+        .sidebar-bottom { margin-top: auto; }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 8px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: 15px;
+        }
+
+        .user-avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #536dfe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .user-info strong {
+            color: white;
+            font-size: 12px;
+            display: block;
+        }
+
+        .user-info small {
+            color: #8995aa;
+            font-size: 10px;
+        }
+
+        .main-content {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-icon {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #66738b;
+            background: white;
+            text-decoration: none;
+        }
+
+        .top-user {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #e9edff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 32px 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(110deg, #536dfe, #6754df);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 21px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background: var(--primary-dark);
+        }
+
+        .details-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 4px 15px rgba(25,40,75,.025);
+            margin-bottom: 23px;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        .info-box {
+            background: #f8f9fc;
+            border: 1px solid #edf0f6;
+            border-radius: 11px;
+            padding: 17px 18px;
+            min-height: 85px;
+            height: 100%;
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .status-value {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #fff5df;
+            color: #b7791f;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .table-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(25,40,75,.025);
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #f8f9fc;
+            color: #8490a5;
+            border-bottom: 1px solid var(--border);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 16px 15px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 17px 15px;
+            font-size: 12px;
+            color: #46536a;
+            border-bottom: 1px solid #f0f2f7;
+        }
+
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        .item-number {
+            width: 27px;
+            height: 27px;
+            background: #eef1ff;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .total-box {
+            background: linear-gradient(120deg, #111c35, #263c68);
+            color: white;
+            padding: 23px 26px;
+            border-radius: 13px;
+            width: 100%;
+            max-width: 350px;
+            margin-left: auto;
+        }
+
+        .total-label {
+            color: #c2cbe0;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .total-amount {
+            font-size: 27px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #a0a9b9;
+            font-size: 10px;
+        }
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 23px;
+            color: var(--text);
+        }
+
+        @media(max-width: 1000px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.show { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .mobile-menu { display: block; }
+        }
+
+        @media(max-width: 600px) {
+            .topbar { padding: 0 18px; }
+            .content { padding: 23px 18px; }
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .page-header .btn-primary-custom { width: 100%; justify-content: center; }
+            .details-panel, .table-panel { padding: 18px; }
+            .total-box { max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-logo"><i class="bi bi-grid-1x2-fill"></i></div>
+        <div class="brand-name">ULTRA<span>KEY</span></div>
+    </div>
+
+    <div class="nav-heading">WORKSPACE</div>
+
+    <a th:href="@{/}">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a th:href="@{/clients}">
+        <i class="bi bi-people"></i> Clients
+    </a>
+
+    <a th:href="@{/quotations}" class="active">
+        <i class="bi bi-file-earmark-text"></i> Quotations
+    </a>
+
+    <a th:href="@{/invoices}">
+        <i class="bi bi-receipt"></i> Invoices
+    </a>
+
+    <a th:href="@{/payments}">
+        <i class="bi bi-credit-card"></i> Payments
+    </a>
+
+    <div class="nav-heading mt-4">MANAGEMENT</div>
+
+    <a th:href="@{/reports}">
+        <i class="bi bi-bar-chart"></i> Reports
+    </a>
+
+    <a th:href="@{/settings}">
+        <i class="bi bi-gear"></i> Settings
+    </a>
+
+    <div class="sidebar-bottom">
+        <a th:href="@{/logout}">
+            <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+
+        <div class="user-card">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+            <button class="mobile-menu" onclick="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="topbar-title">Quotation Details</div>
+        </div>
+
+        <div class="topbar-right">
+            <a th:href="@{/settings}" class="top-icon">
+                <i class="bi bi-gear"></i>
+            </a>
+            <div class="top-user">A</div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <div>
+                <h2 class="page-title">Quotation Details</h2>
+                <p class="page-subtitle">
+                    View complete quotation information and item breakdown.
+                </p>
+            </div>
+
+            <a th:href="@{/quotations}" class="btn-primary-custom">
+                <i class="bi bi-arrow-left"></i>
+                Back to Quotations
+            </a>
+        </div>
+
+        <!-- QUOTATION INFORMATION -->
+        <div class="details-panel">
+
+            <div class="panel-title">
+                <i class="bi bi-file-earmark-text me-2" style="color:#536dfe;"></i>
+                Quotation Information
+            </div>
+
+            <p class="panel-description">
+                Basic details and current status of this quotation.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-label">Quotation Number</div>
+                        <div class="info-value"
+                             th:text="${quotation.quotationNumber}"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-label">Client Name</div>
+                        <div class="info-value"
+                             th:text="${quotation.clientName}"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-label">Quotation Status</div>
+                        <div class="info-value">
+                            <span class="status-value"
+                                  th:text="${quotation.status}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-label">Quotation Date</div>
+                        <div class="info-value"
+                             th:text="${quotation.quotationDate}"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-label">Valid Until</div>
+                        <div class="info-value"
+                             th:text="${quotation.validUntil}"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ITEM DETAILS -->
+        <div class="table-panel">
+
+            <div class="panel-title">
+                <i class="bi bi-list-ul me-2" style="color:#536dfe;"></i>
+                Quotation Items
+            </div>
+
+            <p class="panel-description">
+                Products and services included in this quotation.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>GST (%)</th>
+                            <th>Item Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item, stat : ${quotation.items}">
+                            <td>
+                                <span class="item-number"
+                                      th:text="${stat.count}"></span>
+                            </td>
+
+                            <td class="fw-semibold"
+                                th:text="${item.description}"></td>
+
+                            <td th:text="${item.quantity}"></td>
+
+                            <td>
+                                ₹<span th:text="${item.unitPrice}"></span>
+                            </td>
+
+                            <td>
+                                <span th:text="${item.gstPercentage}"></span>%
+                            </td>
+
+                            <td class="fw-bold">
+                                ₹<span th:text="${item.total}"></span>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(quotation.items)}">
+                            <td colspan="6" class="text-center text-secondary py-4">
+                                No quotation items found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- GRAND TOTAL -->
+        <div class="mt-4">
+            <div class="total-box">
+                <div class="total-label">Grand Total</div>
+                <h3 class="total-amount">
+                    ₹<span th:text="${quotation.amount}"></span>
+                </h3>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 Ultrakey. All rights reserved.
+        </div>
+
+    </div>
+</main>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Quotation | Ultrakey</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #536dfe;
+            --primary-dark: #4056df;
+            --sidebar: #111c35;
+            --background: #f5f7fc;
+            --text: #18243a;
+            --muted: #8490a5;
+            --border: #edf0f6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--sidebar);
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 42px;
+            padding-left: 5px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #536dfe, #8260ef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 5px 20px #536dfe40;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .brand-name span {
+            color: #7187ff;
+        }
+
+        .nav-heading {
+            color: #78849c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            margin: 0 0 12px 12px;
+        }
+
+        .sidebar a {
+            color: #aab4c8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .sidebar a i {
+            font-size: 16px;
+            width: 18px;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,.07);
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: linear-gradient(110deg, #536dfe, #6754df);
+            box-shadow: 0 5px 15px rgba(83,109,254,.2);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 8px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin-top: 15px;
+        }
+
+        .user-avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #536dfe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .user-info strong {
+            color: white;
+            font-size: 12px;
+            display: block;
+        }
+
+        .user-info small {
+            color: #8995aa;
+            font-size: 10px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-icon {
+            width: 37px;
+            height: 37px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #66738b;
+            background: white;
+            text-decoration: none;
+        }
+
+        .top-user {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #e9edff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 23px;
+            color: var(--text);
+        }
+
+        .content {
+            padding: 32px 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -.6px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .back-btn {
+            background: white;
+            color: #536078;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: .2s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* FORM PANELS */
+
+        .form-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 4px 15px rgba(25,40,75,.025);
+            margin-bottom: 23px;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 23px;
+        }
+
+        .section-icon {
+            color: var(--primary);
+            margin-right: 9px;
+        }
+
+        /* FORM FIELDS */
+
+        .form-label {
+            color: #46536a;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 44px;
+            border: 1px solid #e7eaf1;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-size: 12px;
+            color: var(--text);
+            background-color: #fff;
+            box-shadow: none;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(83,109,254,.10);
+        }
+
+        .form-control::placeholder {
+            color: #aab2c0;
+        }
+
+        /* ITEM SECTION */
+
+        .items-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 4px 15px rgba(25,40,75,.025);
+            margin-bottom: 23px;
+        }
+
+        .item-card {
+            background: #fafbfe;
+            border: 1px solid #e9edf5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: .2s;
+        }
+
+        .item-card:hover {
+            border-color: #d9e0ff;
+        }
+
+        .item-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .item-number {
+            width: 29px;
+            height: 29px;
+            border-radius: 8px;
+            background: #edf0ff;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            margin-right: 9px;
+        }
+
+        .item-heading strong {
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .item-total {
+            background: #f0f3ff !important;
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .remove-btn {
+            width: 100%;
+            min-height: 38px;
+            margin-top: 10px;
+            background: #fff0f2;
+            border: 1px solid #ffe0e5;
+            color: #dc526b;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .remove-btn:hover {
+            background: #dc526b;
+            color: white;
+        }
+
+        .add-item-btn {
+            background: #edf0ff;
+            border: 1px solid #dfe5ff;
+            color: var(--primary);
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .add-item-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* GRAND TOTAL */
+
+        .total-box {
+            background: linear-gradient(120deg, #111c35, #263c68);
+            color: white;
+            padding: 25px 28px;
+            border-radius: 13px;
+            margin-bottom: 23px;
+            box-shadow: 0 8px 20px rgba(17,28,53,.12);
+        }
+
+        .total-label {
+            color: #c2cbe0;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .total-amount {
+            font-size: 29px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .currency-label {
+            color: #c2cbe0;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .currency-value {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* ACTION BUTTONS */
+
+        .btn-primary-custom {
+            background: linear-gradient(110deg, #536dfe, #6754df);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: .2s;
+        }
+
+        .btn-primary-custom:hover {
+            color: white;
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px #536dfe35;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #64718a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 22px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f7fc;
+            color: var(--text);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #a0a9b9;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 23px 18px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .form-panel,
+            .items-panel {
+                padding: 18px;
+            }
+
+            .item-card {
+                padding: 15px;
+            }
+
+            .total-box {
+                padding: 21px;
+            }
+
+            .total-amount {
+                font-size: 24px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions button,
+            .form-actions a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-logo">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="brand-name">ULTRA<span>KEY</span></div>
+    </div>
+
+    <div class="nav-heading">WORKSPACE</div>
+
+    <a th:href="@{/}">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a th:href="@{/clients}">
+        <i class="fa-solid fa-users"></i> Clients
+    </a>
+
+    <a th:href="@{/quotations}" class="active">
+        <i class="fa-solid fa-file-signature"></i> Quotations
+    </a>
+
+    <a th:href="@{/invoices}">
+        <i class="fa-solid fa-file-invoice"></i> Invoices
+    </a>
+
+    <a th:href="@{/payments}">
+        <i class="fa-solid fa-wallet"></i> Payments
+    </a>
+
+    <div class="nav-heading mt-4">MANAGEMENT</div>
+
+    <a th:href="@{/reports}">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a th:href="@{/settings}">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <a th:href="@{/logout}">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+
+        <div class="user-card">
+            <div class="user-avatar">A</div>
+
+            <div class="user-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <button class="mobile-menu" type="button" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-title">Create Quotation</div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <a th:href="@{/settings}" class="top-icon">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+
+            <div class="top-user">A</div>
+
+        </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+
+    <div class="content">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+                <h2 class="page-title">Create New Quotation</h2>
+                <p class="page-subtitle">
+                    Prepare a professional quotation for your client.
+                </p>
+            </div>
+
+            <a th:href="@{/quotations}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Quotations
+            </a>
+
+        </div>
+
+        <form th:action="@{/quotations/save}"
+              th:object="${quotation}"
+              method="post">
+
+            <!-- QUOTATION INFORMATION -->
+
+            <div class="form-panel">
+
+                <div class="panel-title">
+                    <i class="fa-solid fa-file-lines section-icon"></i>
+                    Quotation Information
+                </div>
+
+                <p class="panel-description">
+                    Enter the basic details of your quotation.
+                </p>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quotation Number</label>
+
+                        <input type="text"
+                               th:field="*{quotationNumber}"
+                               class="form-control"
+                               placeholder="Example: QT-2026-001"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Select Client</label>
+
+                        <select th:field="*{clientName}"
+                                class="form-select"
+                                required>
+
+                            <option value="">-- Select Client --</option>
+
+                            <option th:each="client : ${clients}"
+                                    th:value="${client.name}"
+                                    th:text="${client.name + ' - ' + client.company}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quotation Date</label>
+
+                        <input type="date"
+                               th:field="*{quotationDate}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Valid Until</label>
+
+                        <input type="date"
+                               th:field="*{validUntil}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quotation Status</label>
+
+                        <select th:field="*{status}"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Sent">Sent</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUOTATION ITEMS -->
+
+            <div class="items-panel">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                    <div>
+                        <div class="panel-title">
+                            <i class="fa-solid fa-cart-shopping section-icon"></i>
+                            Quotation Items
+                        </div>
+
+                        <p class="panel-description mb-0">
+                            Add products or services with quantity, price and GST.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            class="add-item-btn"
+                            onclick="addItem()">
+
+                        <i class="fa-solid fa-plus me-2"></i>
+                        Add Item
+
+                    </button>
+
+                </div>
+
+                <div id="itemsContainer">
+
+                    <div class="item-card"
+                         th:each="item, stat : *{items}">
+
+                        <div class="item-heading">
+                            <strong>
+                                <span class="item-number" th:text="${stat.count}">1</span>
+                                Item Details
+                            </strong>
+                        </div>
+
+                        <div class="row g-3 align-items-start">
+
+                            <div class="col-lg-4 col-md-6">
+                                <label class="form-label">Description</label>
+
+                                <input type="text"
+                                       th:field="*{items[__${stat.index}__].description}"
+                                       class="form-control description"
+                                       placeholder="Product or service"
+                                       required>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label">Quantity</label>
+
+                                <input type="number"
+                                       th:field="*{items[__${stat.index}__].quantity}"
+                                       class="form-control quantity"
+                                       min="1"
+                                       value="1"
+                                       required>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label">Unit Price (₹)</label>
+
+                                <input type="number"
+                                       th:field="*{items[__${stat.index}__].unitPrice}"
+                                       class="form-control unit-price"
+                                       min="0"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label">GST (%)</label>
+
+                                <input type="number"
+                                       th:field="*{items[__${stat.index}__].gstPercentage}"
+                                       class="form-control gst"
+                                       min="0"
+                                       max="100"
+                                       step="0.01"
+                                       value="18"
+                                       required>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label">Item Total</label>
+
+                                <input type="text"
+                                       class="form-control item-total"
+                                       value="₹0.00"
+                                       readonly>
+
+                                <button type="button"
+                                        class="remove-btn"
+                                        onclick="removeItem(this)">
+
+                                    <i class="fa-solid fa-trash me-1"></i>
+                                    Remove
+
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GRAND TOTAL -->
+
+            <div class="total-box">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div>
+                        <div class="total-label">Quotation Grand Total</div>
+
+                        <h3 id="grandTotal" class="total-amount">
+                            ₹0.00
+                        </h3>
+                    </div>
+
+                    <div class="text-md-end">
+                        <div class="currency-label">Currency</div>
+
+                        <h5 class="currency-value">
+                            INR (₹)
+                        </h5>
+                    </div>
+
+                </div>
+
+                <input type="hidden"
+                       id="quotationAmount"
+                       th:field="*{amount}">
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="form-actions d-flex gap-3">
+
+                <button type="submit" class="btn-primary-custom">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Quotation
+
+                </button>
+
+                <a th:href="@{/quotations}" class="btn-cancel">
+
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © 2026 Ultrakey. All Rights Reserved.
+        </footer>
+
+    </div>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // SIDEBAR
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+    }
+
+    // ITEM INDEX
+
+    let itemIndex = document.querySelectorAll(".item-card").length;
+
+    // ADD NEW ITEM
+
+    function addItem() {
+
+        const container = document.getElementById("itemsContainer");
+
+        const item = document.createElement("div");
+
+        item.className = "item-card";
+
+        item.innerHTML = `
+            <div class="item-heading">
+                <strong>
+                    <span class="item-number">${itemIndex + 1}</span>
+                    Item Details
+                </strong>
+            </div>
+
+            <div class="row g-3 align-items-start">
+
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label">Description</label>
+
+                    <input type="text"
+                           name="items[${itemIndex}].description"
+                           class="form-control description"
+                           placeholder="Product or service"
+                           required>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label">Quantity</label>
+
+                    <input type="number"
+                           name="items[${itemIndex}].quantity"
+                           class="form-control quantity"
+                           min="1"
+                           value="1"
+                           required>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label">Unit Price (₹)</label>
+
+                    <input type="number"
+                           name="items[${itemIndex}].unitPrice"
+                           class="form-control unit-price"
+                           min="0"
+                           step="0.01"
+                           placeholder="0.00"
+                           required>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label">GST (%)</label>
+
+                    <input type="number"
+                           name="items[${itemIndex}].gstPercentage"
+                           class="form-control gst"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="18"
+                           required>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label">Item Total</label>
+
+                    <input type="text"
+                           class="form-control item-total"
+                           value="₹0.00"
+                           readonly>
+
+                    <button type="button"
+                            class="remove-btn"
+                            onclick="removeItem(this)">
+
+                        <i class="fa-solid fa-trash me-1"></i>
+                        Remove
+
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+        container.appendChild(item);
+
+        itemIndex++;
+
+        calculateTotal();
+        updateItemNumbers();
+    }
+
+    // REMOVE ITEM
+
+    function removeItem(button) {
+
+        const items = document.querySelectorAll(".item-card");
+
+        if (items.length <= 1) {
+            alert("At least one quotation item is required.");
+            return;
+        }
+
+        button.closest(".item-card").remove();
+
+        calculateTotal();
+        updateItemNumbers();
+    }
+
+    // UPDATE ITEM NUMBERS
+
+    function updateItemNumbers() {
+
+        document.querySelectorAll(".item-card").forEach((item, index) => {
+
+            const number = item.querySelector(".item-number");
+
+            if (number) {
+                number.innerText = index + 1;
+            }
+
+        });
+
+    }
+
+    // CALCULATE TOTAL
+
+    function calculateTotal() {
+
+        let grandTotal = 0;
+
+        document.querySelectorAll(".item-card").forEach(item => {
+
+            const quantity =
+                parseFloat(item.querySelector(".quantity").value) || 0;
+
+            const price =
+                parseFloat(item.querySelector(".unit-price").value) || 0;
+
+            const gst =
+                parseFloat(item.querySelector(".gst").value) || 0;
+
+            const baseAmount = quantity * price;
+
+            const gstAmount = baseAmount * gst / 100;
+
+            const itemTotal = baseAmount + gstAmount;
+
+            item.querySelector(".item-total").value =
+                "₹" + itemTotal.toFixed(2);
+
+            grandTotal += itemTotal;
+
+        });
+
+        document.getElementById("grandTotal").innerText =
+            "₹" + grandTotal.toFixed(2);
+
+        document.getElementById("quotationAmount").value =
+            grandTotal.toFixed(2);
+
+    }
+
+    // AUTOMATIC CALCULATION
+
+    document.getElementById("itemsContainer").addEventListener(
+        "input",
+        function(event) {
+
+            if (event.target.matches(".quantity, .unit-price, .gst")) {
+                calculateTotal();
+            }
+
+        }
+    );
+
+    // INITIAL CALCULATION
+
+    calculateTotal();
+    updateItemNumbers();
+
+</script>
+
+</body>
+</html>

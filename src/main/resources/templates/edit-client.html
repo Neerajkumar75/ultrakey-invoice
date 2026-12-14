@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Client | Ultrakey</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #536dfe;
+            --sidebar: #111c35;
+            --background: #f5f7fc;
+            --text: #18243a;
+            --muted: #8490a5;
+            --border: #edf0f6;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            padding: 25px 18px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 9px 38px;
+        }
+
+        .brand-symbol {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#6485ff,#7654ed);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 5px 20px #536dfe55;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .brand-name span { color: #7193ff; }
+
+        .brand-subtitle {
+            color: #aab6cc;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .menu-label {
+            color: #7887a5;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            padding: 0 13px;
+            margin: 15px 0 12px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 14px;
+            color: #aab6cc;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .nav-link-custom i { width: 19px; }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            color: white;
+            background: linear-gradient(100deg,#536dfe,#6754df);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #ffffff15;
+            padding-top: 15px;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            background: #344a78;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+        }
+
+        .user-card small {
+            display: block;
+            color: #8d9bb4;
+            font-size: 10px;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-title {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #64718a;
+            font-size: 13px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            border: 0;
+            background: #f1f3f9;
+            padding: 9px 12px;
+            border-radius: 8px;
+        }
+
+        .content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .breadcrumb {
+            color: #8995a8;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .page-heading {
+            margin-bottom: 27px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(24,36,58,.045);
+            overflow: hidden;
+        }
+
+        .form-card-header {
+            padding: 24px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: #edf1ff;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .form-card-header h5 {
+            font-weight: 800;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .form-card-header small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-body { padding: 30px; }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #536dfe;
+            letter-spacing: .8px;
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #43506a;
+            margin-bottom: 9px;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: #9aa6ba;
+            z-index: 2;
+            font-size: 14px;
+        }
+
+        .form-control {
+            min-height: 46px;
+            border: 1px solid #e6eaf2;
+            border-radius: 10px;
+            padding: 11px 14px 11px 42px;
+            font-size: 12px;
+            color: #26334a;
+            transition: .2s;
+        }
+
+        textarea.form-control {
+            padding-top: 14px;
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px #536dfe14;
+        }
+
+        .form-footer {
+            background: #fafbfe;
+            border-top: 1px solid var(--border);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-update {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 23px;
+            background: linear-gradient(110deg,#536dfe,#6754df);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 5px 14px #536dfe35;
+            transition: .25s;
+        }
+
+        .btn-update:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px #536dfe45;
+        }
+
+        .btn-cancel {
+            border: 1px solid #e1e6ef;
+            border-radius: 9px;
+            padding: 12px 23px;
+            background: white;
+            color: #65718a;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            background: #f2f4f8;
+            color: #26334a;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a1aabd;
+            font-size: 10px;
+            padding: 30px 0;
+        }
+
+        @media(max-width:1000px) {
+            .sidebar { transform: translateX(-100%); transition: .3s; }
+            .sidebar.show { transform: translateX(0); }
+            .main { margin-left: 0; }
+            .mobile-toggle { display: inline-block; }
+        }
+
+        @media(max-width:600px) {
+            .topbar { padding: 0 15px; }
+            .content { padding: 23px 15px; }
+            .form-body { padding: 22px 18px; }
+            .form-card-header { padding: 20px 18px; }
+            .form-footer {
+                padding: 18px;
+                flex-direction: column-reverse;
+            }
+            .btn-update, .btn-cancel { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-symbol">U</div>
+        <div>
+            <div class="brand-name">ULTRA<span>KEY</span></div>
+            <div class="brand-subtitle">IT Solutions Pvt. Ltd.</div>
+        </div>
+    </div>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <a href="/" class="nav-link-custom">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="/clients" class="nav-link-custom active">
+        <i class="fa-solid fa-users"></i> Clients
+    </a>
+
+    <a href="/quotations" class="nav-link-custom">
+        <i class="fa-solid fa-file-signature"></i> Quotations
+    </a>
+
+    <a href="/invoices" class="nav-link-custom">
+        <i class="fa-solid fa-file-invoice"></i> Invoices
+    </a>
+
+    <a href="/payments" class="nav-link-custom">
+        <i class="fa-solid fa-wallet"></i> Payments
+    </a>
+
+    <div class="menu-label">MANAGEMENT</div>
+
+    <a href="/reports" class="nav-link-custom">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="/settings" class="nav-link-custom">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+    <div class="sidebar-bottom">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="nav-link-custom w-100 border-0 bg-transparent text-start">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </form>
+
+        <div class="user-card">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div>
+                <strong style="font-size:12px;">Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+    <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+            <button class="mobile-toggle" type="button"
+                    onclick="document.getElementById('sidebar').classList.toggle('show')">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <span class="topbar-title">Client Management</span>
+        </div>
+
+        <div class="topbar-right">
+            <i class="fa-regular fa-bell"></i>
+            <i class="fa-solid fa-circle-user fa-lg"></i>
+            <span>Administrator</span>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <div class="breadcrumb">
+            <a th:href="@{/}">Dashboard</a>
+            <span class="mx-2">/</span>
+            <a th:href="@{/clients}">Clients</a>
+            <span class="mx-2">/</span>
+            Edit Client
+        </div>
+
+        <div class="page-heading">
+            <h1>Edit Client</h1>
+            <p>Update and maintain your business client information.</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+                <div class="header-icon">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div>
+                    <h5>Client Information</h5>
+                    <small>Modify the details below and save your changes.</small>
+                </div>
+            </div>
+
+            <form th:action="@{/clients/update/{id}(id=${client.id})}"
+                  th:object="${client}"
+                  method="post">
+
+                <div class="form-body">
+
+                    <div class="section-title">
+                        <i class="fa-solid fa-address-card me-2"></i>
+                        BASIC INFORMATION
+                    </div>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Client Name *</label>
+                            <div class="input-group-custom">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" class="form-control"
+                                       th:field="*{name}"
+                                       placeholder="Enter client name" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Company Name</label>
+                            <div class="input-group-custom">
+                                <i class="fa-solid fa-building"></i>
+                                <input type="text" class="form-control"
+                                       th:field="*{company}"
+                                       placeholder="Enter company name">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-group-custom">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" class="form-control"
+                                       th:field="*{email}"
+                                       placeholder="example@company.com">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <div class="input-group-custom">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="text" class="form-control"
+                                       th:field="*{phone}"
+                                       placeholder="Enter phone number">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Business Address</label>
+                            <div class="input-group-custom">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <textarea class="form-control"
+                                          th:field="*{address}"
+                                          placeholder="Enter complete business address"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <a th:href="@{/clients}" class="btn-cancel">
+                        <i class="fa-solid fa-xmark me-2"></i>Cancel
+                    </a>
+
+                    <button type="submit" class="btn-update">
+                        <i class="fa-solid fa-check me-2"></i>Update Client
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <footer class="footer">
+            © 2026 Ultrakey. All Rights Reserved.
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

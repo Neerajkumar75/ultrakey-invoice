@@ -1,0 +1,1683 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultrakey | Reports</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary: #536dfe;
+            --primary-dark: #4056df;
+            --sidebar: #111c35;
+            --background: #f5f7fc;
+            --text: #18243a;
+            --muted: #8490a5;
+            --border: #edf0f6;
+            --success: #18a874;
+            --danger: #ed6575;
+            --warning: #e9a23b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--sidebar);
+            padding: 25px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 9px 38px;
+        }
+
+        .brand-symbol {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 11px;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .brand-name span {
+            color: #7188ff;
+        }
+
+        .brand-text small {
+            color: #9ba9c2;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .menu-heading {
+            color: #71809c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin: 12px 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: #a9b4ca;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .sidebar-link i {
+            width: 18px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .sidebar-link:hover {
+            color: white;
+            background: rgba(255,255,255,.07);
+        }
+
+        .sidebar-link.active {
+            color: white;
+            background: linear-gradient(100deg, #536dfe, #4056df);
+            box-shadow: 0 5px 15px rgba(83,109,254,.25);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.09);
+            padding-top: 15px;
+        }
+
+        .admin-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .admin-avatar {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            border-radius: 50%;
+            background: #35476a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-info strong {
+            display: block;
+            color: white;
+            font-size: 12px;
+        }
+
+        .admin-info small {
+            color: #8794ad;
+            font-size: 10px;
+        }
+
+        .logout-form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .search-box {
+            width: 310px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 13px;
+            color: #a0a9b8;
+            font-size: 13px;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 15px 0 38px;
+            outline: none;
+            background: #fafbfe;
+            font-size: 12px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .notification {
+            color: #778399;
+            font-size: 17px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .notification:hover {
+            color: var(--primary);
+        }
+
+        .top-avatar {
+            width: 36px;
+            height: 36px;
+            background: #e9edff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-popup {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 46px;
+            width: 175px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            box-shadow: 0 8px 25px rgba(20,35,65,.12);
+            z-index: 1100;
+        }
+
+        .profile-container:hover .profile-popup,
+        .profile-container:focus-within .profile-popup {
+            display: block;
+        }
+
+        .profile-popup strong {
+            display: block;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .profile-popup small {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            max-width: 1600px;
+            padding: 32px 35px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+            gap: 15px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-light-custom {
+            background: white;
+            border: 1px solid var(--border);
+            color: #566177;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-light-custom:hover {
+            background: #f5f7fc;
+        }
+
+        /* FILTERS */
+
+        .filter-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 19px 22px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-field {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #66738a;
+            margin-bottom: 8px;
+        }
+
+        .filter-field select,
+        .filter-field input {
+            width: 100%;
+            height: 39px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 0 11px;
+            font-size: 11px;
+            color: #536078;
+            outline: none;
+            background: white;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 21px;
+            transition: .25s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(31,48,85,.06);
+        }
+
+        .summary-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .summary-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .icon-blue { background: #edf0ff; color: #536dfe; }
+        .icon-green { background: #e8f8f1; color: #18a874; }
+        .icon-orange { background: #fff4e5; color: #e9a23b; }
+        .icon-red { background: #fff0f1; color: #ed6575; }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-change {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* CHARTS */
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 10px;
+        }
+
+        .panel-header h5 {
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 265px;
+        }
+
+        .chart-small {
+            height: 265px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* TABLE */
+
+        .table-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .table {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .table thead th {
+            background: #f8f9fc;
+            color: #8994a7;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            padding: 14px 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 15px 13px;
+            font-size: 11px;
+            color: #59667d;
+            vertical-align: middle;
+            border-color: #f0f2f7;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status-paid {
+            background: #e8f8f1;
+            color: #18a874;
+        }
+
+        .status-pending {
+            background: #fff5e7;
+            color: #d9952f;
+        }
+
+        .status-overdue {
+            background: #fff0f1;
+            color: #e45c6d;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #98a2b3 !important;
+        }
+
+        /* QUICK REPORTS */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .quick-report {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f2f7;
+        }
+
+        .quick-report:last-child {
+            border-bottom: none;
+        }
+
+        .quick-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf0ff;
+            color: var(--primary);
+        }
+
+        .quick-info {
+            flex: 1;
+        }
+
+        .quick-info strong {
+            font-size: 11px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .quick-info small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .quick-report > a {
+            color: #8994a7;
+        }
+
+        .quick-report > a:hover {
+            color: var(--primary);
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a9b8;
+            font-size: 10px;
+            padding: 25px 0 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 72px;
+                padding: 20px 10px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0 0 30px;
+            }
+
+            .brand-text,
+            .menu-heading,
+            .sidebar-link span,
+            .admin-info {
+                display: none;
+            }
+
+            .sidebar-link {
+                justify-content: center;
+                padding: 14px 8px;
+            }
+
+            .sidebar-bottom {
+                padding-top: 12px;
+            }
+
+            .admin-card {
+                justify-content: center;
+                padding: 8px 0;
+            }
+
+            .logout-btn {
+                justify-content: center;
+                padding: 13px 8px;
+            }
+
+            .main {
+                margin-left: 72px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .search-box {
+                width: 180px;
+            }
+
+            .content {
+                padding: 22px 15px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filter-card {
+                align-items: stretch;
+            }
+
+            .filter-field {
+                min-width: 100%;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .search-box {
+                width: 145px;
+            }
+
+            .topbar-right {
+                gap: 12px;
+            }
+
+            .content {
+                padding: 18px 10px;
+            }
+
+            .panel,
+            .table-panel {
+                padding: 15px;
+            }
+
+            .page-heading h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .topbar,
+            .filter-card,
+            .page-heading button,
+            .quick-report > a {
+                display: none !important;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 10px;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-symbol">U</div>
+
+        <div class="brand-text">
+            <div class="brand-name">ULTRA<span>KEY</span></div>
+            <small>IT Solutions Pvt. Ltd.</small>
+        </div>
+    </div>
+
+    <div class="menu-heading">WORKSPACE</div>
+
+    <a th:href="@{/}" class="sidebar-link">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a th:href="@{/clients}" class="sidebar-link">
+        <i class="fa-solid fa-users"></i>
+        <span>Clients</span>
+    </a>
+
+    <a th:href="@{/quotations}" class="sidebar-link">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Quotations</span>
+    </a>
+
+    <a th:href="@{/invoices}" class="sidebar-link">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Invoices</span>
+    </a>
+
+    <a th:href="@{/payments}" class="sidebar-link">
+        <i class="fa-solid fa-wallet"></i>
+        <span>Payments</span>
+    </a>
+
+    <div class="menu-heading">MANAGEMENT</div>
+
+    <a th:href="@{/reports}" class="sidebar-link active">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Reports</span>
+    </a>
+
+    <a th:href="@{/settings}" class="sidebar-link">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <div class="admin-card">
+            <div class="admin-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="admin-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="sidebar-link logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="reportSearch" placeholder="Search reports...">
+        </div>
+
+        <div class="topbar-right">
+
+            <a href="#" class="notification" title="Notifications"
+               onclick="return false;">
+                <i class="fa-regular fa-bell"></i>
+            </a>
+
+            <div class="profile-container" tabindex="0">
+                <div class="top-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-popup">
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="content">
+
+        <!-- PAGE HEADER -->
+        <div class="page-heading">
+
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Track your business performance and financial overview.</p>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn-light-custom" onclick="window.print()">
+                    <i class="fa-solid fa-print me-2"></i>Print
+                </button>
+
+                <button type="button" class="btn-primary-custom" onclick="exportCSV()">
+                    <i class="fa-solid fa-download me-2"></i>Export Report
+                </button>
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+        <form class="filter-card" th:action="@{/reports}" method="get">
+
+            <div class="filter-field">
+                <label>REPORT TYPE</label>
+
+                <select name="reportType" id="reportType">
+                    <option value="overview" th:selected="${reportType == 'overview'}">
+                        Overall Business Report
+                    </option>
+                    <option value="invoices" th:selected="${reportType == 'invoices'}">
+                        Invoice Report
+                    </option>
+                    <option value="payments" th:selected="${reportType == 'payments'}">
+                        Payment Report
+                    </option>
+                    <option value="clients" th:selected="${reportType == 'clients'}">
+                        Client Report
+                    </option>
+                    <option value="quotations" th:selected="${reportType == 'quotations'}">
+                        Quotation Report
+                    </option>
+                    <option value="tax" th:selected="${reportType == 'tax'}">
+                        Tax Report
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label>FROM DATE</label>
+                <input type="date" name="fromDate" id="fromDate" th:value="${fromDate}">
+            </div>
+
+            <div class="filter-field">
+                <label>TO DATE</label>
+                <input type="date" name="toDate" id="toDate" th:value="${toDate}">
+            </div>
+
+            <div class="filter-field">
+                <label>PERIOD</label>
+
+                <select id="period" onchange="setPeriod()">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="year">This Year</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary-custom">
+                <i class="fa-solid fa-filter me-2"></i>Apply
+            </button>
+
+        </form>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">TOTAL REVENUE</span>
+                    <div class="summary-icon icon-blue">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                </div>
+
+                <div class="summary-value">
+                    ₹<span th:text="${totalRevenue}">0</span>
+                </div>
+                <div class="summary-change">Total value of filtered invoices</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">TOTAL PAID</span>
+                    <div class="summary-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+
+                <div class="summary-value">
+                    ₹<span th:text="${totalPaid}">0</span>
+                </div>
+                <div class="summary-change">Amount recorded as paid on invoices</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">OUTSTANDING</span>
+                    <div class="summary-icon icon-orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+
+                <div class="summary-value">
+                    ₹<span th:text="${outstanding}">0</span>
+                </div>
+                <div class="summary-change">Remaining invoice balance</div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-top">
+                    <span class="summary-label">TOTAL INVOICES</span>
+                    <div class="summary-icon icon-red">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                </div>
+
+                <div class="summary-value" th:text="${totalInvoices}">0</div>
+                <div class="summary-change">Invoices in selected date range</div>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="chart-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h5>Invoice & Payment Overview</h5>
+                        <p>Values from the selected date range</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h5>Invoice Status</h5>
+                        <p>Distribution of filtered invoices</p>
+                    </div>
+                </div>
+
+                <div class="chart-small">
+                    <canvas id="invoiceChart"></canvas>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3 flex-wrap mt-3">
+                    <small style="font-size:10px;color:#18a874;">
+                        <i class="fa-solid fa-circle me-1"></i>Paid
+                    </small>
+                    <small style="font-size:10px;color:#e9a23b;">
+                        <i class="fa-solid fa-circle me-1"></i>Pending
+                    </small>
+                    <small style="font-size:10px;color:#ed6575;">
+                        <i class="fa-solid fa-circle me-1"></i>Other
+                    </small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INVOICE REPORT -->
+        <section class="table-panel"
+                 th:if="${reportType == 'overview' or reportType == 'invoices' or reportType == 'tax'}">
+
+            <div class="panel-header">
+                <div>
+                    <h5 th:if="${reportType == 'tax'}">Tax Report</h5>
+                    <h5 th:unless="${reportType == 'tax'}">Invoice Report</h5>
+                    <p>Invoice records from your database</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="transactionsTable">
+
+                    <thead>
+                        <tr>
+                            <th>INVOICE NUMBER</th>
+                            <th>CLIENT</th>
+                            <th>DATE</th>
+                            <th th:if="${reportType == 'tax'}">TAXABLE VALUE</th>
+                            <th th:if="${reportType == 'tax'}">GST</th>
+                            <th>INVOICE AMOUNT</th>
+                            <th th:unless="${reportType == 'tax'}">PAID</th>
+                            <th th:unless="${reportType == 'tax'}">BALANCE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="invoice : ${invoices}">
+                            <td>
+                                <strong th:text="${invoice.invoiceNumber}">INV-001</strong>
+                            </td>
+
+                            <td>
+                                <span class="client-name" th:text="${invoice.clientName}">Client</span>
+                            </td>
+
+                            <td th:text="${invoice.invoiceDate}">Date</td>
+
+                            <td th:if="${reportType == 'tax'}" th:text="${invoice.subtotal}">0</td>
+
+                            <td th:if="${reportType == 'tax'}" th:text="${invoice.gstAmount}">0</td>
+
+                            <td th:text="${invoice.amount}">0</td>
+
+                            <td th:unless="${reportType == 'tax'}" th:text="${invoice.amountPaid}">0</td>
+
+                            <td th:unless="${reportType == 'tax'}" th:text="${invoice.outstandingAmount}">0</td>
+
+                            <td>
+                                <span class="status status-paid"
+                                      th:if="${invoice.status == 'Paid'}"
+                                      th:text="${invoice.status}">Paid</span>
+
+                                <span class="status status-pending"
+                                      th:if="${invoice.status == 'Pending' or invoice.status == 'Unpaid' or invoice.status == 'Partially Paid'}"
+                                      th:text="${invoice.status}">Pending</span>
+
+                                <span class="status status-overdue"
+                                      th:if="${invoice.status == 'Overdue'}"
+                                      th:text="${invoice.status}">Overdue</span>
+
+                                <span th:if="${invoice.status == null}"
+                                      th:text="'Not Set'">Not Set</span>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(invoices)}">
+                            <td colspan="9" class="empty-message">
+                                No invoice records found for the selected filters.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <!-- PAYMENT REPORT -->
+        <section class="table-panel" th:if="${reportType == 'payments'}">
+
+            <div class="panel-header">
+                <div>
+                    <h5>Payment Report</h5>
+                    <p>Payment records from your database</p>
+                </div>
+
+                <strong>
+                    Total: ₹<span th:text="${totalPayments}">0</span>
+                </strong>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="transactionsTable">
+
+                    <thead>
+                        <tr>
+                            <th>INVOICE NUMBER</th>
+                            <th>CLIENT</th>
+                            <th>PAYMENT DATE</th>
+                            <th>AMOUNT</th>
+                            <th>METHOD</th>
+                            <th>REFERENCE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="payment : ${payments}">
+                            <td th:text="${payment.invoiceNumber}">INV-001</td>
+                            <td th:text="${payment.clientName}">Client</td>
+                            <td th:text="${payment.paymentDate}">Date</td>
+                            <td th:text="${payment.amount}">0</td>
+                            <td th:text="${payment.paymentMethod}">Cash</td>
+                            <td th:text="${payment.transactionReference}">-</td>
+                            <td th:text="${payment.status}">Completed</td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(payments)}">
+                            <td colspan="7" class="empty-message">
+                                No payment records found for the selected filters.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <!-- CLIENT REPORT -->
+        <section class="table-panel" th:if="${reportType == 'clients'}">
+
+            <div class="panel-header">
+                <div>
+                    <h5>Client Report</h5>
+                    <p>Registered clients in your database</p>
+                </div>
+
+                <strong>
+                    Total Clients: <span th:text="${totalClients}">0</span>
+                </strong>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="transactionsTable">
+
+                    <thead>
+                        <tr>
+                            <th>CLIENT NAME</th>
+                            <th>COMPANY</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>ADDRESS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="client : ${clients}">
+                            <td class="client-name" th:text="${client.name}">Name</td>
+                            <td th:text="${client.company}">Company</td>
+                            <td th:text="${client.email}">Email</td>
+                            <td th:text="${client.phone}">Phone</td>
+                            <td th:text="${client.address}">Address</td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(clients)}">
+                            <td colspan="5" class="empty-message">
+                                No clients found.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <!-- QUOTATION REPORT -->
+        <section class="table-panel" th:if="${reportType == 'quotations'}">
+
+            <div class="panel-header">
+                <div>
+                    <h5>Quotation Report</h5>
+                    <p>Quotation records from your database</p>
+                </div>
+
+                <strong>
+                    Total Value: ₹<span th:text="${totalQuotationValue}">0</span>
+                </strong>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table" id="transactionsTable">
+
+                    <thead>
+                        <tr>
+                            <th>QUOTATION NUMBER</th>
+                            <th>CLIENT</th>
+                            <th>QUOTATION DATE</th>
+                            <th>VALID UNTIL</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                            <th>CONVERTED</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="quotation : ${quotations}">
+                            <td th:text="${quotation.quotationNumber}">QT-001</td>
+                            <td th:text="${quotation.clientName}">Client</td>
+                            <td th:text="${quotation.quotationDate}">Date</td>
+                            <td th:text="${quotation.validUntil}">Date</td>
+                            <td th:text="${quotation.amount}">0</td>
+                            <td th:text="${quotation.status}">Pending</td>
+                            <td th:text="${quotation.convertedToInvoice ? 'Yes' : 'No'}">No</td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(quotations)}">
+                            <td colspan="7" class="empty-message">
+                                No quotations found for the selected filters.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <!-- QUICK REPORTS -->
+        <section class="bottom-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h5>Quick Reports</h5>
+                        <p>Access detailed business reports</p>
+                    </div>
+                </div>
+
+                <div class="quick-report">
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div class="quick-info">
+                        <strong>Invoice Report</strong>
+                        <small>Paid, unpaid and overdue invoices</small>
+                    </div>
+                    <a th:href="@{/reports(reportType='invoices')}">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="quick-report">
+                    <div class="quick-icon" style="background:#e8f8f1;color:#18a874;">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="quick-info">
+                        <strong>Payment Report</strong>
+                        <small>Payment history and collections</small>
+                    </div>
+                    <a th:href="@{/reports(reportType='payments')}">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="quick-report">
+                    <div class="quick-icon" style="background:#fff4e5;color:#e9a23b;">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="quick-info">
+                        <strong>Client Report</strong>
+                        <small>Registered client details</small>
+                    </div>
+                    <a th:href="@{/reports(reportType='clients')}">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="quick-report">
+                    <div class="quick-icon" style="background:#fff0f1;color:#ed6575;">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div class="quick-info">
+                        <strong>Quotation Report</strong>
+                        <small>Quotation values and statuses</small>
+                    </div>
+                    <a th:href="@{/reports(reportType='quotations')}">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h5>Quotation Performance</h5>
+                        <p>Quotation values in the selected date range</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="quotationChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="footer">
+            © 2026 Ultrakey. All rights reserved.
+        </div>
+
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:inline="javascript">
+
+    // DATA RECEIVED FROM SPRING BOOT
+
+    const invoiceNumbers = /*[[${invoices.![invoiceNumber]}]]*/ [];
+    const invoiceAmounts = /*[[${invoices.![amount]}]]*/ [];
+    const invoicePaid = /*[[${invoices.![amountPaid]}]]*/ [];
+    const invoiceStatuses = /*[[${invoices.![status]}]]*/ [];
+
+    const quotationNumbers = /*[[${quotations.![quotationNumber]}]]*/ [];
+    const quotationAmounts = /*[[${quotations.![amount]}]]*/ [];
+
+    const paymentAmounts = /*[[${payments.![amount]}]]*/ [];
+
+    // PERIOD FILTER
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function setPeriod() {
+
+        const period = document.getElementById('period').value;
+        const from = document.getElementById('fromDate');
+        const to = document.getElementById('toDate');
+
+        const today = new Date();
+        const start = new Date();
+
+        if (period === 'all') {
+            from.value = '';
+            to.value = '';
+            return;
+        }
+
+        if (period === 'today') {
+            // Today is already selected.
+        } else if (period === 'week') {
+            const day = today.getDay();
+            start.setDate(today.getDate() - ((day + 6) % 7));
+        } else if (period === 'month') {
+            start.setDate(1);
+        } else if (period === 'year') {
+            start.setMonth(0, 1);
+        }
+
+        from.value = formatDate(start);
+        to.value = formatDate(today);
+    }
+
+    // VALIDATE DATES BEFORE SUBMITTING
+
+    document.querySelector('.filter-card').addEventListener('submit', function(event) {
+
+        const from = document.getElementById('fromDate').value;
+        const to = document.getElementById('toDate').value;
+
+        if (from && to && from > to) {
+            event.preventDefault();
+            alert('From Date cannot be later than To Date.');
+        }
+    });
+
+    // INVOICE AND PAYMENT CHART
+
+    const invoiceTotal = invoiceAmounts.reduce(
+        (sum, value) => sum + Number(value || 0), 0
+    );
+
+    const paymentTotal = invoicePaid.reduce(
+        (sum, value) => sum + Number(value || 0), 0
+    );
+
+    new Chart(document.getElementById('revenueChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: ['Invoice Value', 'Paid Amount', 'Payment Records'],
+
+            datasets: [{
+                label: 'Amount (₹)',
+                data: [
+                    invoiceTotal,
+                    paymentTotal,
+                    paymentAmounts.reduce((sum, value) => sum + Number(value || 0), 0)
+                ],
+                backgroundColor: ['#536dfe', '#18a874', '#b9c5ff'],
+                borderRadius: 6,
+                barThickness: 45
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: { display: false }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f0f2f7' },
+                    ticks: {
+                        font: { size: 9 },
+                        callback: value => '₹' + Number(value).toLocaleString('en-IN')
+                    }
+                },
+
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 9 } }
+                }
+            }
+        }
+    });
+
+    // INVOICE STATUS CHART
+
+    const paidCount = invoiceStatuses.filter(
+        status => status && status.toLowerCase() === 'paid'
+    ).length;
+
+    const pendingCount = invoiceStatuses.filter(
+        status => status &&
+        ['pending', 'unpaid', 'partially paid'].includes(status.toLowerCase())
+    ).length;
+
+    const otherCount = invoiceStatuses.filter(
+        status => status && status.toLowerCase() === 'overdue'
+    ).length;
+
+    new Chart(document.getElementById('invoiceChart'), {
+
+        type: 'doughnut',
+
+        data: {
+            labels: ['Paid', 'Pending', 'Overdue'],
+
+            datasets: [{
+                data: [paidCount, pendingCount, otherCount],
+
+                backgroundColor: [
+                    '#18a874',
+                    '#e9a23b',
+                    '#ed6575'
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 5
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // QUOTATION CHART
+
+    new Chart(document.getElementById('quotationChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: quotationNumbers,
+
+            datasets: [{
+                label: 'Quotation Amount',
+                data: quotationAmounts.map(value => Number(value || 0)),
+                backgroundColor: '#536dfe',
+                borderRadius: 5
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: { display: false }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f0f2f7' }
+                },
+
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // SEARCH REPORT CONTENT
+
+    const reportSearch = document.getElementById('reportSearch');
+
+    reportSearch.addEventListener('input', function() {
+
+        const searchValue = this.value.trim().toLowerCase();
+
+        const sections = document.querySelectorAll(
+            '.summary-card, .panel, .table-panel'
+        );
+
+        sections.forEach(section => {
+
+            const matches = section.innerText.toLowerCase().includes(searchValue);
+
+            section.style.display = matches ? '' : 'none';
+        });
+
+        const tableRows = document.querySelectorAll(
+            '#transactionsTable tbody tr'
+        );
+
+        tableRows.forEach(row => {
+
+            const matches = row.innerText.toLowerCase().includes(searchValue);
+
+            row.style.display = matches ? '' : 'none';
+        });
+
+    });
+
+    // EXPORT CURRENTLY DISPLAYED TABLE
+
+    function exportCSV() {
+
+        const table = document.getElementById('transactionsTable');
+
+        if (!table) {
+            alert('There is no report table available to export.');
+            return;
+        }
+
+        let csv = [];
+
+        const rows = table.querySelectorAll('tr');
+
+        rows.forEach(row => {
+
+            if (row.style.display === 'none') {
+                return;
+            }
+
+            const columns = row.querySelectorAll('th, td');
+            const rowData = [];
+
+            columns.forEach(column => {
+                let value = column.innerText.trim().replace(/"/g, '""');
+                rowData.push('"' + value + '"');
+            });
+
+            csv.push(rowData.join(','));
+        });
+
+        const blob = new Blob(
+            [csv.join('\n')],
+            { type: 'text/csv;charset=utf-8;' }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.download = 'ultrakey-report.csv';
+
+        document.body.appendChild(link);
+        link.click();
+
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+</script>
+
+</body>
+</html>

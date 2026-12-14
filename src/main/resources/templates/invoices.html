@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invoices | Ultrakey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #536dfe;
+    --primary-dark: #4056df;
+    --sidebar: #111c35;
+    --background: #f5f7fc;
+    --text: #18243a;
+    --muted: #8490a5;
+    --border: #edf0f6;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 255px;
+    height: 100vh;
+    background: var(--sidebar);
+    padding: 25px 18px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+    overflow-y: auto;
+}
+
+/* DASHBOARD-MATCHING BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 9px 38px;
+}
+
+.brand-symbol {
+    width: 42px;
+    height: 42px;
+    background: #2563eb;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px #536dfe55;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.brand-name span {
+    color: #60a5fa;
+}
+
+.brand-text small {
+    display: block;
+    color: #aab6ca;
+    font-size: 10px;
+    margin-top: 3px;
+    letter-spacing: .5px;
+}
+
+/* SIDEBAR MENU */
+
+.menu-label {
+    color: #7887a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 0 13px;
+    margin: 15px 0 12px;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    color: #aab6cc;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.nav-link-custom i {
+    width: 19px;
+    font-size: 16px;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: white;
+    background: linear-gradient(100deg,#536dfe,#6754df);
+    box-shadow: 0 5px 15px #536dfe35;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #ffffff15;
+    padding-top: 20px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px;
+}
+
+.user-avatar {
+    height: 38px;
+    width: 38px;
+    background: #344a78;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.user-info strong {
+    font-size: 12px;
+    color: white;
+}
+
+.user-info small {
+    display: block;
+    color: #8d9bb4;
+    font-size: 10px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    background: #f5f7fb;
+    padding: 11px 15px;
+    border-radius: 9px;
+    width: 270px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8a96aa;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 12px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-button {
+    width: 37px;
+    height: 37px;
+    background: #f5f7fb;
+    border: none;
+    border-radius: 10px;
+    color: #64718a;
+    cursor: pointer;
+}
+
+.icon-button:hover {
+    color: var(--primary);
+    background: #edf1ff;
+}
+
+.top-avatar {
+    width: 37px;
+    height: 37px;
+    background: linear-gradient(135deg,#536dfe,#7654ed);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mobile-toggle {
+    display: none;
+    border: none;
+    background: #f5f7fb;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    color: #536dfe;
+    cursor: pointer;
+}
+
+/* CONTENT */
+
+.content {
+    padding: 32px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+    gap: 15px;
+}
+
+.page-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    margin: 0;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+    margin-bottom: 0;
+}
+
+.add-btn {
+    background: linear-gradient(110deg,#536dfe,#6754df);
+    border: none;
+    padding: 13px 21px;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 14px #536dfe30;
+    transition: .25s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #536dfe45;
+}
+
+/* ALERTS */
+
+.alert {
+    border-radius: 10px;
+    font-size: 13px;
+    border: none;
+    margin-bottom: 20px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    height: 100%;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 12px #18243a05;
+    transition: .3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #18243a0c;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.icon-blue {
+    background: #edf0ff;
+    color: #536dfe;
+}
+
+.icon-green {
+    background: #e8f9f0;
+    color: #20a66b;
+}
+
+.icon-orange {
+    background: #fff3e6;
+    color: #f39b38;
+}
+
+.summary-card small {
+    display: block;
+    color: #8792a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 5px 0 0;
+    color: var(--text);
+}
+
+/* TABLE PANEL */
+
+.table-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #18243a05;
+}
+
+.panel-heading {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.panel-description {
+    font-size: 11px;
+    color: #98a3b4;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+.table-search {
+    background: #f5f7fb;
+    border: 1px solid #edf0f6;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 12px;
+    outline: none;
+    width: 260px;
+    transition: .2s;
+}
+
+.table-search:focus {
+    border-color: #536dfe;
+    box-shadow: 0 0 0 3px #536dfe15;
+}
+
+.table {
+    font-size: 12px;
+    margin-top: 20px;
+    white-space: nowrap;
+    min-width: 1100px;
+}
+
+.table thead th {
+    background: #f8f9fc;
+    color: #8995a8;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 16px 15px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 17px 15px;
+    border-color: #f0f2f7;
+    color: #536078;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background: #fafbff;
+}
+
+.invoice-number {
+    font-weight: 700;
+    color: #273653;
+}
+
+.amount {
+    font-weight: 600;
+    color: #273653;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-paid {
+    background: #e8f9f0;
+    color: #15945b;
+}
+
+.status-overdue {
+    background: #fff0f0;
+    color: #e34d4d;
+}
+
+.status-partial {
+    background: #fff5df;
+    color: #c68b16;
+}
+
+.status-unpaid {
+    background: #edf0f6;
+    color: #68758c;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.view-btn {
+    background: #e9f5ff;
+    color: #2589ce;
+}
+
+.edit-btn {
+    background: #edf0ff;
+    color: #536dfe;
+}
+
+.pdf-btn {
+    background: #fff0f0;
+    color: #e34d4d;
+}
+
+.delete-btn {
+    background: #f0f1f4;
+    color: #5d687a;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #a1aabd;
+    font-size: 10px;
+    padding: 30px 0 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .content {
+        padding: 23px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .table-panel {
+        padding: 15px;
+    }
+
+    .table-search {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .panel-top {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- DASHBOARD-MATCHING BRAND -->
+
+    <div class="brand">
+        <div class="brand-symbol">U</div>
+
+        <div class="brand-text">
+            <div class="brand-name">ULTRA<span>KEY</span></div>
+            <small>IT Solutions Pvt. Ltd.</small>
+        </div>
+    </div>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <a href="/" class="nav-link-custom">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="/clients" class="nav-link-custom">
+        <i class="fa-solid fa-users"></i>
+        Clients
+    </a>
+
+    <a href="/quotations" class="nav-link-custom">
+        <i class="fa-solid fa-file-invoice"></i>
+        Quotations
+    </a>
+
+    <a href="/invoices" class="nav-link-custom active">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+        Invoices
+    </a>
+
+    <a href="/payments" class="nav-link-custom">
+        <i class="fa-solid fa-wallet"></i>
+        Payments
+    </a>
+
+    <div class="menu-label">MANAGEMENT</div>
+
+    <a href="/reports" class="nav-link-custom">
+        <i class="fa-solid fa-chart-pie"></i>
+        Reports
+    </a>
+
+    <a href="/settings" class="nav-link-custom">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <a href="/logout" class="nav-link-custom">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+        <div class="user-card">
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="mobile-toggle"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text"
+                       id="topSearch"
+                       placeholder="Search anything...">
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <button class="icon-button"
+                    type="button"
+                    title="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="icon-button"
+                    type="button"
+                    title="Settings"
+                    onclick="window.location.href='/settings'">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+
+            <div class="top-avatar">A</div>
+
+        </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+
+    <main class="content">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+                <h1>Invoices</h1>
+                <p>Manage invoices and track outstanding balances.</p>
+            </div>
+
+            <a href="/invoices/new" class="add-btn">
+                <i class="fa-solid fa-plus"></i>
+                Create Invoice
+            </a>
+
+        </div>
+
+        <!-- SUCCESS ALERT -->
+
+        <div th:if="${deleted == 'true'}"
+             class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            <strong>Success!</strong>
+            Invoice deleted successfully.
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+        <!-- ERROR ALERT -->
+
+        <div th:if="${error == 'hasPayments'}"
+             class="alert alert-warning alert-dismissible fade show"
+             role="alert">
+
+            <strong>Warning!</strong>
+
+            Invoice <strong th:text="${linkedInvoice}"></strong>
+            cannot be deleted because
+            <strong th:text="${paymentCount}"></strong>
+            payment record(s) are linked to it.
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-blue">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <div>
+                        <small>Total Invoices</small>
+                        <h3 th:text="${#lists.size(invoices)}">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <small>Paid Invoices</small>
+                        <h3 th:text="${#maps.size(paymentStatuses.?[value == 'Paid'])}">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon icon-orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <small>Outstanding Invoices</small>
+                        <h3 th:text="${#maps.size(paymentStatuses.?[value != 'Paid'])}">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INVOICE TABLE -->
+
+        <div class="table-panel">
+
+            <div class="d-flex justify-content-between align-items-center panel-top flex-wrap gap-3">
+
+                <div>
+                    <h5 class="panel-heading">All Invoices</h5>
+                    <p class="panel-description">
+                        View and manage all your invoices here.
+                    </p>
+                </div>
+
+                <input type="text"
+                       id="invoiceSearch"
+                       class="table-search"
+                       placeholder="Search invoices...">
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Invoice No.</th>
+                        <th>Client</th>
+                        <th>Invoice Date</th>
+                        <th>Due Date</th>
+                        <th>Invoice Amount</th>
+                        <th>Amount Paid</th>
+                        <th>Balance</th>
+                        <th>Payment Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="invoice : ${invoices}"
+                        class="invoice-row">
+
+                        <td th:text="${invoice.id}"></td>
+
+                        <td>
+                            <span class="invoice-number"
+                                  th:text="${invoice.invoiceNumber}">
+                            </span>
+                        </td>
+
+                        <td th:text="${invoice.clientName}"></td>
+
+                        <td th:text="${invoice.invoiceDate}"></td>
+
+                        <td th:text="${invoice.dueDate}"></td>
+
+                        <td>
+                            <span class="amount">
+                                ₹<span th:text="${invoice.amount}"></span>
+                            </span>
+                        </td>
+
+                        <td>
+                            ₹<span th:text="${paidAmounts[invoice.id]}"></span>
+                        </td>
+
+                        <td>
+                            <strong class="amount">
+                                ₹<span th:text="${balances[invoice.id]}"></span>
+                            </strong>
+                        </td>
+
+                        <!-- PAYMENT STATUS -->
+
+                        <td>
+
+                            <span class="status-badge status-paid"
+                                  th:if="${paymentStatuses[invoice.id] == 'Paid'}">
+                                <i class="fa-solid fa-check-circle me-1"></i>
+                                Paid
+                            </span>
+
+                            <span class="status-badge status-overdue"
+                                  th:if="${paymentStatuses[invoice.id] == 'Overdue'}">
+                                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                Overdue
+                            </span>
+
+                            <span class="status-badge status-partial"
+                                  th:if="${paymentStatuses[invoice.id] == 'Partially Paid'}">
+                                <i class="fa-solid fa-clock me-1"></i>
+                                Partially Paid
+                            </span>
+
+                            <span class="status-badge status-unpaid"
+                                  th:if="${paymentStatuses[invoice.id] == 'Unpaid'}">
+                                <i class="fa-regular fa-circle me-1"></i>
+                                Unpaid
+                            </span>
+
+                        </td>
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a th:href="@{/invoices/view/{id}(id=${invoice.id})}"
+                                   class="action-btn view-btn"
+                                   title="View">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+
+                                <a th:href="@{/invoices/edit/{id}(id=${invoice.id})}"
+                                   class="action-btn edit-btn"
+                                   title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <a th:href="@{/invoices/{id}/pdf(id=${invoice.id})}"
+                                   class="action-btn pdf-btn"
+                                   title="Download PDF">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </a>
+
+                                <form th:action="@{/invoices/delete/{id}(id=${invoice.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this invoice?');">
+
+                                    <button type="submit"
+                                            class="action-btn delete-btn"
+                                            title="Delete">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- EMPTY TABLE -->
+
+                    <tr th:if="${#lists.isEmpty(invoices)}">
+
+                        <td colspan="10"
+                            class="text-center text-secondary py-4">
+
+                            <i class="fa-solid fa-file-invoice-dollar fa-2x mb-3 d-block"
+                               style="color:#c5cddd;"></i>
+
+                            No invoices created yet.
+
+                        </td>
+
+                    </tr>
+
+                    <!-- SEARCH EMPTY RESULT -->
+
+                    <tr id="noSearchResults" style="display:none;">
+
+                        <td colspan="10"
+                            class="text-center text-secondary py-4">
+
+                            No matching invoices found.
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © 2026 Ultrakey. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// MOBILE SIDEBAR
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+// INVOICE TABLE SEARCH
+
+const invoiceSearch = document.getElementById("invoiceSearch");
+
+if (invoiceSearch) {
+
+    invoiceSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+
+        const rows = document.querySelectorAll(".invoice-row");
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const rowText = row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+        const noResults = document.getElementById("noSearchResults");
+
+        if (noResults) {
+            noResults.style.display =
+                (visibleCount === 0 && rows.length > 0) ? "" : "none";
+        }
+
+    });
+
+}
+
+// TOPBAR SEARCH
+
+const topSearch = document.getElementById("topSearch");
+
+if (topSearch && invoiceSearch) {
+
+    topSearch.addEventListener("input", function () {
+
+        invoiceSearch.value = this.value;
+
+        invoiceSearch.dispatchEvent(new Event("input"));
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

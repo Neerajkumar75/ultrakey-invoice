@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrakey | Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --primary:#536dfe;
+    --primary-dark:#4056df;
+    --sidebar:#111c35;
+    --background:#f5f7fc;
+    --text:#18243a;
+    --muted:#8490a5;
+    --border:#edf0f6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:'Inter',sans-serif;
+    background:var(--background);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position:fixed;
+    left:0;
+    top:0;
+    width:255px;
+    height:100vh;
+    background:var(--sidebar);
+    padding:25px 18px;
+    z-index:1000;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 9px 38px;
+}
+
+.brand-symbol {
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#6485ff,#7654ed);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:23px;
+    font-weight:800;
+    box-shadow:0 5px 20px #536dfe55;
+}
+
+.brand-name {
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:white;
+}
+
+.brand-name span { color:#7193ff; }
+
+.menu-label {
+    color:#7887a5;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.6px;
+    padding:0 13px;
+    margin:15px 0 12px;
+}
+
+.nav-link-custom {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:13px 14px;
+    color:#aab6cc;
+    border-radius:10px;
+    margin-bottom:5px;
+    font-size:13px;
+    font-weight:500;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.nav-link-custom i { width:19px; font-size:16px; }
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color:white;
+    background:linear-gradient(100deg,#536dfe,#6754df);
+    box-shadow:0 5px 15px #536dfe35;
+}
+
+.sidebar-bottom {
+    margin-top:auto;
+    border-top:1px solid #ffffff15;
+    padding-top:20px;
+}
+
+.user-card {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:10px;
+}
+
+.user-avatar {
+    height:38px;
+    width:38px;
+    background:#344a78;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:white;
+}
+
+.user-info strong { font-size:12px; color:white; }
+.user-info small { display:block; color:#8d9bb4; font-size:10px; }
+
+/* MAIN */
+
+.main {
+    margin-left:255px;
+    min-height:100vh;
+}
+
+.topbar {
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    padding:0 35px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.search-box {
+    background:#f5f7fb;
+    padding:11px 15px;
+    border-radius:9px;
+    width:310px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#8a96aa;
+}
+
+.search-box input {
+    border:none;
+    outline:none;
+    background:transparent;
+    width:100%;
+    font-size:13px;
+}
+
+.top-actions { display:flex; align-items:center; gap:20px; }
+
+.icon-button {
+    width:37px;
+    height:37px;
+    background:#f5f7fb;
+    border:none;
+    border-radius:10px;
+    color:#64718a;
+}
+
+.content {
+    padding:32px 35px;
+    max-width:1600px;
+    margin:auto;
+}
+
+.page-header { margin-bottom:27px; }
+
+.page-header h1 {
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-.8px;
+}
+
+.page-header p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:7px;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 3px 12px #18243a05;
+    overflow:hidden;
+}
+
+.settings-tabs {
+    display:flex;
+    align-items:stretch;
+    gap:0;
+    padding:0 12px;
+    background:#fbfcfe;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+}
+
+.settings-tab {
+    border:0;
+    background:transparent;
+    color:#78869c;
+    padding:19px 14px;
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    transition:.25s;
+}
+
+.settings-tab i {
+    margin-right:7px;
+    font-size:13px;
+}
+
+.settings-tab:hover {
+    color:var(--primary);
+    background:#f5f7ff;
+}
+
+.settings-tab.active {
+    color:var(--primary);
+    background:white;
+    border-bottom-color:var(--primary);
+}
+
+.settings-body { padding:30px; }
+
+.tab-panel { display:none; animation:fadeIn .3s ease; }
+.tab-panel.active { display:block; }
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(8px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.settings-heading {
+    font-size:19px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.settings-subtitle {
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.info-box {
+    padding:15px 17px;
+    background:#f5f7fc;
+    border:1px solid #edf0f6;
+    border-radius:10px;
+    color:#68758d;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.info-box i { color:var(--primary); margin-right:9px; }
+
+/* FORM FIELDS */
+
+.setting-row {
+    display:grid;
+    grid-template-columns:240px minmax(0,1fr);
+    gap:30px;
+    padding:20px 0;
+    border-bottom:1px solid #f0f2f7;
+    align-items:start;
+}
+
+.setting-row:last-child { border-bottom:0; }
+
+.setting-label {
+    font-size:13px;
+    font-weight:700;
+    color:#39465c;
+    padding-top:12px;
+}
+
+.setting-help {
+    display:block;
+    font-size:11px;
+    color:#98a3b4;
+    font-weight:400;
+    margin-top:7px;
+    line-height:1.6;
+}
+
+.form-control,
+.form-select {
+    min-height:46px;
+    border:1px solid #dfe4ed;
+    border-radius:8px;
+    font-size:13px;
+    padding:11px 14px;
+    color:#354158;
+    box-shadow:none !important;
+}
+
+textarea.form-control { min-height:110px; resize:vertical; }
+
+.form-control:focus,
+.form-select:focus { border-color:var(--primary); }
+
+.form-check-input {
+    width:17px;
+    height:17px;
+    margin-right:8px;
+    cursor:pointer;
+}
+
+.form-check-input:checked {
+    background-color:var(--primary);
+    border-color:var(--primary);
+}
+
+.form-check-label {
+    font-size:13px;
+    color:#536078;
+}
+
+.save-area {
+    display:flex;
+    justify-content:flex-end;
+    padding-top:25px;
+    margin-top:15px;
+    border-top:1px solid var(--border);
+}
+
+.save-btn {
+    border:0;
+    background:linear-gradient(100deg,#536dfe,#6754df);
+    color:white;
+    padding:12px 27px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 5px 15px #536dfe35;
+    transition:.25s;
+}
+
+.save-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px #536dfe45;
+}
+
+.section-divider {
+    margin:30px 0 22px;
+    border:0;
+    border-top:1px solid var(--border);
+}
+
+.subsection-title {
+    font-size:15px;
+    font-weight:800;
+    margin:25px 0 10px;
+}
+
+.footer {
+    text-align:center;
+    color:#a1aabd;
+    font-size:10px;
+    padding:30px 0 10px;
+}
+
+.mobile-toggle {
+    display:none;
+    border:0;
+    background:#f1f3f9;
+    padding:9px 12px;
+    border-radius:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .settings-tab { padding:17px 12px; }
+    .settings-body { padding:24px; }
+    .setting-row { grid-template-columns:190px minmax(0,1fr); }
+}
+
+@media(max-width:1000px) {
+    .sidebar { transform:translateX(-100%); transition:.3s; }
+    .sidebar.show { transform:translateX(0); }
+    .main { margin-left:0; }
+    .mobile-toggle { display:inline-block; }
+    .content { padding:23px 18px; }
+}
+
+@media(max-width:650px) {
+    .topbar { padding:0 15px; }
+    .search-box { display:none; }
+    .settings-body { padding:18px; }
+    .setting-row { grid-template-columns:1fr; gap:10px; }
+    .setting-label { padding-top:0; }
+    .save-btn { width:100%; }
+    .save-area { justify-content:stretch; }
+}
+
+/* BRAND LOGO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 9px 38px;
+}
+
+.brand-symbol {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #536dfe, #7555e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 5px 18px rgba(83, 109, 254, 0.35);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.brand-name span {
+    color: #7895ff;
+}
+
+.brand-text small {
+    display: block;
+    color: #a3afc5;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+	<div class="brand">
+	        <div class="brand-symbol">U</div>
+
+	        <div class="brand-text">
+	            <div class="brand-name">ULTRA<span>KEY</span></div>
+	            <small>IT Solutions Pvt. Ltd.</small>
+	        </div>
+	    </div>
+
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <a href="/" class="nav-link-custom">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="/clients" class="nav-link-custom">
+        <i class="fa-solid fa-users"></i> Clients
+    </a>
+
+    <a href="/quotations" class="nav-link-custom">
+        <i class="fa-solid fa-file-signature"></i> Quotations
+    </a>
+
+    <a href="/invoices" class="nav-link-custom">
+        <i class="fa-solid fa-file-invoice"></i> Invoices
+    </a>
+
+    <a href="/payments" class="nav-link-custom">
+        <i class="fa-solid fa-wallet"></i> Payments
+    </a>
+
+    <div class="menu-label">MANAGEMENT</div>
+
+    <a href="/reports" class="nav-link-custom">
+        <i class="fa-solid fa-chart-line"></i> Reports
+    </a>
+
+    <a href="/settings" class="nav-link-custom active">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="/logout" class="nav-link-custom">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+
+        <div class="user-card">
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="user-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<header class="topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="mobile-toggle"
+                onclick="document.getElementById('sidebar').classList.toggle('show')">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search settings...">
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <button class="icon-button" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+        </button>
+        <div class="user-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+</header>
+
+<main class="content">
+
+    <div class="page-header">
+        <h1>Settings</h1>
+        <p>Manage your business information and application preferences.</p>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        <span th:text="${successMessage}">Settings saved successfully!</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="settings-card">
+
+        <!-- SETTINGS NAVIGATION -->
+
+        <div class="settings-tabs">
+
+            <button class="settings-tab active" data-tab="general">
+                <i class="fa-solid fa-sliders"></i>General
+            </button>
+
+            <button class="settings-tab" data-tab="business">
+                <i class="fa-solid fa-building"></i>Business
+            </button>
+
+            <button class="settings-tab" data-tab="documents">
+                <i class="fa-solid fa-file-lines"></i>Documents
+            </button>
+
+            <button class="settings-tab" data-tab="finance">
+                <i class="fa-solid fa-coins"></i>Finance
+            </button>
+
+            <button class="settings-tab" data-tab="tax">
+                <i class="fa-solid fa-percent"></i>Tax
+            </button>
+
+            <button class="settings-tab" data-tab="emails">
+                <i class="fa-solid fa-envelope"></i>Emails
+            </button>
+
+            <button class="settings-tab" data-tab="pdf">
+                <i class="fa-solid fa-file-pdf"></i>PDF
+            </button>
+
+            <button class="settings-tab" data-tab="translate">
+                <i class="fa-solid fa-language"></i>Translate
+            </button>
+
+            <button class="settings-tab" data-tab="extras">
+                <i class="fa-solid fa-puzzle-piece"></i>Extras
+            </button>
+
+            <button class="settings-tab" data-tab="licenses">
+                <i class="fa-solid fa-key"></i>Licenses
+            </button>
+
+        </div>
+
+        <div class="settings-body">
+
+            <!-- GENERAL -->
+
+            <section class="tab-panel active" id="general">
+
+                <h2 class="settings-heading">General Settings</h2>
+                <p class="settings-subtitle">Manage your application's general preferences.</p>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Set your financial year and predefined service line items.
+                </div>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="general">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Year Start</label>
+                        <div>
+                            <select class="form-select" name="yearStart">
+                                <option>01 January</option>
+                                <option selected>01 April</option>
+                                <option>01 July</option>
+                                <option>01 October</option>
+                            </select>
+                            <small class="setting-help">The start date of your financial year.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Year End</label>
+                        <div>
+                            <select class="form-select" name="yearEnd">
+                                <option>31 December</option>
+                                <option selected>31 March</option>
+                                <option>30 June</option>
+                                <option>30 September</option>
+                            </select>
+                            <small class="setting-help">The end date of your financial year.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Pre-Defined Line Items</label>
+                        <div>
+                            <textarea class="form-control" name="lineItems" placeholder="Service name | Rate">Domain Registration Charges per year | 1600
+Hosting Plan for 1 year | 2500
+SSL Certificate for 1 year | 1200</textarea>
+                            <small class="setting-help">Enter one item per line using the format: Item Name | Price.</small>
+                        </div>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Save Settings
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- BUSINESS -->
+
+            <section class="tab-panel" id="business">
+
+                <h2 class="settings-heading">Business Settings</h2>
+                <p class="settings-subtitle">Your business information displayed on quotations and invoices.</p>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    All business details below will be displayed on your documents.
+                </div>
+
+                <form action="/settings/save" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="section" value="business">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Business Logo</label>
+                        <div>
+                            <input type="file" class="form-control" name="logo" accept="image/*">
+                            <small class="setting-help">Upload your company logo. PNG or JPG recommended.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Business Name</label>
+                        <input class="form-control" name="businessName" placeholder="Ultrakey IT Solutions Private Limited">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Address</label>
+                        <textarea class="form-control" name="businessAddress" placeholder="Enter your complete business address"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Extra Business Info</label>
+                        <textarea class="form-control" name="extraBusinessInfo" placeholder="GSTIN, registration number, phone number, etc."></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Website</label>
+                        <input class="form-control" name="website" placeholder="https://www.example.com">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Business Email</label>
+                        <input type="email" class="form-control" name="businessEmail" placeholder="support@example.com">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Contact Number</label>
+                        <input class="form-control" name="businessPhone" placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- DOCUMENTS: QUOTATIONS + INVOICES -->
+
+            <section class="tab-panel" id="documents">
+
+                <h2 class="settings-heading">Document Settings</h2>
+                <p class="settings-subtitle">Configure quotation and invoice numbering, validity, due dates and terms.</p>
+
+                <h3 class="subsection-title">
+                    <i class="fa-solid fa-file-signature me-2" style="color:var(--primary)"></i>
+                    Quotation Settings
+                </h3>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="quotes">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Prefix</label>
+                        <div>
+                            <input class="form-control" name="quotePrefix" value="QT-">
+                            <small class="setting-help">Prefix before each quotation number.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Suffix</label>
+                        <input class="form-control" name="quoteSuffix" placeholder="Optional suffix">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Auto Increment</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="quoteAutoIncrement" checked>
+                            <label class="form-check-label">Automatically increment quotation numbers.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Next Number</label>
+                        <input type="number" class="form-control" name="quoteNextNumber" value="52">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Quotes Valid For</label>
+                        <div>
+                            <input type="number" class="form-control" name="quoteValidity" value="15">
+                            <small class="setting-help">Number of days each quotation remains valid.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Hide Adjust Field</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="quoteHideAdjust">
+                            <label class="form-check-label">Hide the adjustment field on quotation items.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Terms & Conditions</label>
+                        <textarea class="form-control" name="quoteTerms" placeholder="Enter quotation terms and conditions"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Footer</label>
+                        <textarea class="form-control" name="quoteFooter" placeholder="Enter quotation footer text"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Accept Quotes</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="acceptQuotes" checked>
+                            <label class="form-check-label">Allow customers to accept quotations.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Accepted Quote Action</label>
+                        <select class="form-select" name="acceptedQuoteAction">
+                            <option>Convert Quote to Invoice</option>
+                            <option>Mark as Accepted</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Decline Reason Required</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="declineReasonRequired" checked>
+                            <label class="form-check-label">Require a reason when declining a quotation.</label>
+                        </div>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Quotation Settings</button>
+                    </div>
+                </form>
+
+                <hr class="section-divider">
+
+                <h3 class="subsection-title">
+                    <i class="fa-solid fa-file-invoice me-2" style="color:var(--primary)"></i>
+                    Invoice Settings
+                </h3>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="invoices">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Prefix</label>
+                        <input class="form-control" name="invoicePrefix" value="INV-">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Suffix</label>
+                        <input class="form-control" name="invoiceSuffix" placeholder="Optional suffix">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Auto Increment</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="invoiceAutoIncrement" checked>
+                            <label class="form-check-label">Automatically increment invoice numbers.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Next Number</label>
+                        <input type="number" class="form-control" name="invoiceNextNumber" value="126">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Due Date</label>
+                        <div>
+                            <input type="number" class="form-control" name="invoiceDueDate" value="14">
+                            <small class="setting-help">Default number of days until payment is due.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Hide Adjust Field</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="invoiceHideAdjust">
+                            <label class="form-check-label">Hide the adjustment field on invoice items.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Terms & Conditions</label>
+                        <textarea class="form-control" name="invoiceTerms" placeholder="Enter invoice payment terms and conditions"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Footer</label>
+                        <textarea class="form-control" name="invoiceFooter" placeholder="Enter invoice footer text"></textarea>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Invoice Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- FINANCE: CURRENCY + PAYMENT CONFIGURATION -->
+
+            <section class="tab-panel" id="finance">
+
+                <h2 class="settings-heading">Financial Settings</h2>
+                <p class="settings-subtitle">Manage currency display, payment instructions and accepted payment methods.</p>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    These options configure how financial information is displayed. Record and manage actual payments from the Payments page.
+                </div>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="payments">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Currency Symbol</label>
+                        <input class="form-control" name="currencySymbol" value="₹">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Currency Position</label>
+                        <select class="form-select" name="currencyPosition">
+                            <option>Left (₹100.00)</option>
+                            <option>Right (100.00₹)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Thousand Separator</label>
+                        <input class="form-control" name="thousandSeparator" value=",">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Decimal Separator</label>
+                        <input class="form-control" name="decimalSeparator" value=".">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Number of Decimals</label>
+                        <input type="number" class="form-control" name="decimalPlaces" value="2">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Payment Page Title</label>
+                        <input class="form-control" name="paymentPage" value="Payment">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Payment Page Footer</label>
+                        <textarea class="form-control" name="paymentFooter" placeholder="Payment instructions and footer"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Bank Details</label>
+                        <textarea class="form-control" name="bankDetails" placeholder="Account name, account number, IFSC code, bank name"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Generic Payment Instructions</label>
+                        <textarea class="form-control" name="paymentInstructions" placeholder="Enter payment instructions"></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Payment Methods</label>
+                        <div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="paymentCash" checked>
+                                <label class="form-check-label">Cash</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="paymentBank" checked>
+                                <label class="form-check-label">Bank Transfer</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="paymentUpi" checked>
+                                <label class="form-check-label">UPI</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="paymentCard">
+                                <label class="form-check-label">Card</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Financial Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAX -->
+
+            <section class="tab-panel" id="tax">
+
+                <h2 class="settings-heading">Tax Settings</h2>
+                <p class="settings-subtitle">Configure tax calculations for your quotations and invoices.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="tax">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Prices Entered With Tax</label>
+                        <div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="pricesIncludeTax" value="yes">
+                                <label class="form-check-label">Yes, prices include tax.</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="pricesIncludeTax" value="no" checked>
+                                <label class="form-check-label">No, prices exclude tax.</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Tax Percentage</label>
+                        <div>
+                            <input type="number" step="0.01" class="form-control" name="taxPercentage" value="18">
+                            <small class="setting-help">Default tax percentage. Enter 0 for no tax.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Tax Name</label>
+                        <input class="form-control" name="taxName" value="GST (18%)">
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EMAILS -->
+
+            <section class="tab-panel" id="emails">
+
+                <h2 class="settings-heading">Email Settings</h2>
+                <p class="settings-subtitle">Set up business email details and customer notifications.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="emails">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Email Address</label>
+                        <input type="email" class="form-control" name="emailAddress" placeholder="support@ultrakey.com">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Email Name</label>
+                        <input class="form-control" name="emailName" placeholder="Ultrakey IT Solutions Private Limited">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">BCC on Client Emails</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="bccClientEmails" checked>
+                            <label class="form-check-label">Send a copy of client emails to the business email.</label>
+                        </div>
+                    </div>
+
+                    <h5 class="subsection-title">Quote Available Email</h5>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Subject</label>
+                        <input class="form-control" name="quoteEmailSubject" value="New Quote Available">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Email Content</label>
+                        <textarea class="form-control" name="quoteEmailContent" placeholder="Hello {client_first_name},&#10;Your quotation is ready."></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Button Text</label>
+                        <input class="form-control" name="quoteEmailButton" value="View This Quote Online">
+                    </div>
+
+                    <h5 class="subsection-title">Invoice Available Email</h5>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Subject</label>
+                        <input class="form-control" name="invoiceEmailSubject" value="New Invoice Available">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Email Content</label>
+                        <textarea class="form-control" name="invoiceEmailContent" placeholder="Your invoice is ready."></textarea>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Button Text</label>
+                        <input class="form-control" name="invoiceEmailButton" value="View This Invoice Online">
+                    </div>
+
+                    <h5 class="subsection-title">Payment Received Email</h5>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Subject</label>
+                        <input class="form-control" name="paymentEmailSubject" value="Thank You for Your Payment">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Email Content</label>
+                        <textarea class="form-control" name="paymentEmailContent" placeholder="Thank you for your payment."></textarea>
+                    </div>
+
+                    <h5 class="subsection-title">Payment Reminder</h5>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Reminder Subject</label>
+                        <input class="form-control" name="reminderSubject" value="A Friendly Reminder">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Reminder Days</label>
+                        <input class="form-control" name="reminderDays" placeholder="Example: 7, 3, 1">
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PDF -->
+
+            <section class="tab-panel" id="pdf">
+
+                <h2 class="settings-heading">PDF Settings</h2>
+                <p class="settings-subtitle">Choose the appearance and format of downloadable documents.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="pdf">
+
+                    <div class="setting-row">
+                        <label class="setting-label">PDF Page Size</label>
+                        <select class="form-select" name="pdfPageSize">
+                            <option>A4</option>
+                            <option>Letter</option>
+                            <option>Legal</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Page Orientation</label>
+                        <select class="form-select" name="pdfOrientation">
+                            <option>Portrait</option>
+                            <option>Landscape</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Show Business Logo</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="pdfShowLogo" checked>
+                            <label class="form-check-label">Display the business logo on PDFs.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Show Business Address</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="pdfShowAddress" checked>
+                            <label class="form-check-label">Display business address on PDFs.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">PDF Filename Format</label>
+                        <input class="form-control" name="pdfFilename" placeholder="Invoice-{number}">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Custom PDF Footer</label>
+                        <textarea class="form-control" name="pdfFooter" placeholder="Enter PDF footer text"></textarea>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TRANSLATE -->
+
+            <section class="tab-panel" id="translate">
+
+                <h2 class="settings-heading">Translate Settings</h2>
+                <p class="settings-subtitle">Customize the labels shown on quotations and invoices.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="translate">
+
+                    <div class="setting-row"><label class="setting-label">Quote Label</label><input class="form-control" name="quoteLabel" value="Quote"></div>
+                    <div class="setting-row"><label class="setting-label">Quote Label Plural</label><input class="form-control" name="quoteLabelPlural" value="Quotes"></div>
+                    <div class="setting-row"><label class="setting-label">Invoice Label</label><input class="form-control" name="invoiceLabel" value="Invoice"></div>
+                    <div class="setting-row"><label class="setting-label">Invoice Label Plural</label><input class="form-control" name="invoiceLabelPlural" value="Invoices"></div>
+                    <div class="setting-row"><label class="setting-label">Hrs/Qty</label><input class="form-control" name="hoursQuantityLabel" value="Hrs/Qty"></div>
+                    <div class="setting-row"><label class="setting-label">Service</label><input class="form-control" name="serviceLabel" value="Service"></div>
+                    <div class="setting-row"><label class="setting-label">Rate/Price</label><input class="form-control" name="ratePriceLabel" value="Rate/Price"></div>
+                    <div class="setting-row"><label class="setting-label">Adjust</label><input class="form-control" name="adjustLabel" value="Adjust"></div>
+                    <div class="setting-row"><label class="setting-label">Sub Total</label><input class="form-control" name="subtotalLabel" value="Sub Total"></div>
+                    <div class="setting-row"><label class="setting-label">Discount</label><input class="form-control" name="discountLabel" value="Discount"></div>
+                    <div class="setting-row"><label class="setting-label">Total</label><input class="form-control" name="totalLabel" value="Total"></div>
+                    <div class="setting-row"><label class="setting-label">Total Due</label><input class="form-control" name="totalDueLabel" value="Total Due"></div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EXTRAS -->
+
+            <section class="tab-panel" id="extras">
+
+                <h2 class="settings-heading">Extra Settings</h2>
+                <p class="settings-subtitle">Additional application preferences and document options.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="extras">
+
+                    <div class="setting-row">
+                        <label class="setting-label">Default Document Currency</label>
+                        <select class="form-select" name="defaultCurrency">
+                            <option>INR - Indian Rupee</option>
+                            <option>USD - US Dollar</option>
+                            <option>EUR - Euro</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Default Language</label>
+                        <select class="form-select" name="defaultLanguage">
+                            <option>English</option>
+                            <option>Hindi</option>
+                            <option>Telugu</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Date Format</label>
+                        <select class="form-select" name="dateFormat">
+                            <option>DD-MM-YYYY</option>
+                            <option>DD/MM/YYYY</option>
+                            <option>YYYY-MM-DD</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Enable Notifications</label>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="enableNotifications" checked>
+                            <label class="form-check-label">Enable application notifications.</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Default Notes</label>
+                        <textarea class="form-control" name="defaultNotes" placeholder="Enter default notes for documents"></textarea>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- LICENSES -->
+
+            <section class="tab-panel" id="licenses">
+
+                <h2 class="settings-heading">Licenses</h2>
+                <p class="settings-subtitle">Manage application license information.</p>
+
+                <form action="/settings/save" method="post">
+                    <input type="hidden" name="section" value="licenses">
+
+                    <div class="setting-row">
+                        <label class="setting-label">License Status</label>
+                        <div>
+                            <span class="badge text-bg-success p-2">Active</span>
+                            <small class="setting-help">Current application license status.</small>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">License Key</label>
+                        <input class="form-control" type="password" name="licenseKey" placeholder="Enter license key">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Registered Email</label>
+                        <input class="form-control" type="email" name="licenseEmail" placeholder="registered@example.com">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">License Information</label>
+                        <div class="info-box mb-0">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Enter your valid license details to manage your application license.
+                        </div>
+                    </div>
+
+                    <div class="save-area">
+                        <button class="save-btn">Save Settings</button>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+    </div>
+
+    <footer class="footer">© 2026 Ultrakey. All Rights Reserved.</footer>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// SETTINGS TAB SWITCHING
+
+const tabs = document.querySelectorAll(".settings-tab");
+const panels = document.querySelectorAll(".tab-panel");
+
+function activateTab(tabId) {
+
+    const selectedButton = document.querySelector(
+        '.settings-tab[data-tab="' + tabId + '"]'
+    );
+
+    const selectedPanel = document.getElementById(tabId);
+
+    if (!selectedButton || !selectedPanel) return;
+
+    tabs.forEach(tab => tab.classList.remove("active"));
+    panels.forEach(panel => panel.classList.remove("active"));
+
+    selectedButton.classList.add("active");
+    selectedPanel.classList.add("active");
+}
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", function() {
+
+        const selectedTab = this.dataset.tab;
+
+        activateTab(selectedTab);
+
+        history.replaceState(null, "", "#" + selectedTab);
+    });
+});
+
+// OPEN TAB FROM URL HASH
+
+const requestedTab = window.location.hash.replace("#", "");
+
+if (requestedTab) {
+    activateTab(requestedTab);
+}
+</script>
+
+</body>
+</html>

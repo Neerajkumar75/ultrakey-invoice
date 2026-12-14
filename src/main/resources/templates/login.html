@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Ultrakey Invoice Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #101827, #172c48, #253e65);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+        }
+
+        .left-panel {
+            background: linear-gradient(145deg, #14243d, #24528a);
+            color: white;
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand i {
+            margin-right: 10px;
+            color: #66d9ef;
+        }
+
+        .left-content h1 {
+            font-size: 38px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .left-content p {
+            color: #c7d8ec;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .feature {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #e0edff;
+            font-size: 14px;
+        }
+
+        .feature i {
+            color: #66d9ef;
+            font-size: 18px;
+        }
+
+        .left-footer {
+            font-size: 12px;
+            color: #b6c9e0;
+        }
+
+        .right-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 30px;
+            color: #17243a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7b8494;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #344054;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 16px;
+            top: 17px;
+            color: #98a2b3;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #dce2ea;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3478d4;
+            box-shadow: 0 0 0 3px rgba(52,120,212,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #1747a6);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .success {
+            background: #ecfdf3;
+            color: #16834a;
+        }
+
+        .security-note {
+            margin-top: 28px;
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 35px;
+                min-height: 300px;
+            }
+
+            .left-content h1 {
+                font-size: 27px;
+            }
+
+            .right-panel {
+                padding: 40px 30px;
+            }
+        }
+		.brand {
+		    display: flex;
+		    align-items: center;
+		    justify-content: flex-start;
+		    gap: 16px;
+		    margin-bottom: 35px;
+		    padding-left: 15px;
+		}
+
+		.brand-symbol {
+		    width: 58px;
+		    height: 58px;
+		    background: #2563eb;
+		    color: white;
+		    border-radius: 15px;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		    font-size: 32px;
+		    font-weight: 800;
+		    flex-shrink: 0;
+		}
+
+		.brand-name {
+		    font-size: 25px;
+		    font-weight: 800;
+		    color: white;
+		    letter-spacing: 1.2px;
+		}
+
+		.brand-name span {
+		    color: #60a5fa;
+		}
+
+		.brand-text small {
+		    display: block;
+		    color: #aab6ca;
+		    font-size: 12px;
+		    margin-top: 4px;
+		}
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left-panel">
+
+		<div class="brand">
+		    <div class="brand-symbol">U</div>
+
+		    <div class="brand-text">
+		        <div class="brand-name">
+		            ULTRA<span>KEY</span>
+		        </div>
+		        <small>IT Solutions Pvt. Ltd.</small>
+		    </div>
+		</div>
+
+        <div class="left-content">
+            <h1>Manage Your Business Smarter.</h1>
+
+            <p>
+                A simple and powerful platform to manage clients,
+                quotations, invoices and payments in one place.
+            </p>
+
+            <div class="feature">
+                <i class="fa-solid fa-circle-check"></i>
+                Easy Quotation Management
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-circle-check"></i>
+                Professional Invoice Generation
+            </div>
+
+            <div class="feature">
+                <i class="fa-solid fa-circle-check"></i>
+                Payment Tracking & Reports
+            </div>
+        </div>
+
+        <div class="left-footer">
+            © 2026 Ultrakey. All rights reserved.
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to access your management dashboard.
+        </p>
+
+        <div th:if="${param.error}" class="message error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Invalid email or password.
+        </div>
+
+        <div th:if="${param.logout}" class="message success">
+            You have been logged out successfully.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+                <label>Email Address</label>
+
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="text"
+                           name="username"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Secure Admin Access
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

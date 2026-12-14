@@ -1,0 +1,17 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Maven
+target/
+
+# Environment files
+.env
+application-local.properties
+
+# OS
+.DS_Store
+
+# Logs
+*.log

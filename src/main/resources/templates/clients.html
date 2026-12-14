@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ULTRAKEY | Clients</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+:root {
+    --primary: #536dfe;
+    --primary-dark: #4056df;
+    --sidebar: #111c35;
+    --background: #f5f7fc;
+    --text: #18243a;
+    --muted: #8490a5;
+    --border: #edf0f6;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 255px;
+    height: 100vh;
+    background: var(--sidebar);
+    padding: 25px 18px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: .3s ease;
+    overflow-y: auto;
+}
+
+
+/* ULTRAKEY BRANDING - EXACT DASHBOARD STYLE */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 9px 38px;
+}
+
+.brand-symbol {
+    width: 42px;
+    height: 42px;
+    background: #2563eb;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.brand-name span {
+    color: #60a5fa;
+}
+
+.brand-text small {
+    display: block;
+    color: #aab6ca;
+    font-size: 10px;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+
+
+/* MENU */
+
+.menu-label {
+    color: #7887a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 0 13px;
+    margin: 15px 0 12px;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    color: #aab6cc;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.nav-link-custom i {
+    width: 19px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    color: #ffffff;
+    background: linear-gradient(100deg, #536dfe, #6754df);
+    box-shadow: 0 5px 15px #536dfe35;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #ffffff15;
+    padding-top: 20px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px;
+}
+
+.user-avatar {
+    height: 38px;
+    width: 38px;
+    background: #344a78;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.user-info strong {
+    font-size: 12px;
+    color: #ffffff;
+}
+
+.user-info small {
+    display: block;
+    color: #8d9bb4;
+    font-size: 10px;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.main {
+    margin-left: 255px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 75px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-box {
+    background: #f5f7fb;
+    padding: 11px 15px;
+    border-radius: 9px;
+    width: 270px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8a96aa;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 12px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-button {
+    width: 37px;
+    height: 37px;
+    background: #f5f7fb;
+    border: none;
+    border-radius: 10px;
+    color: #64718a;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.icon-button:hover {
+    color: var(--primary);
+    background: #edf1ff;
+}
+
+.content {
+    padding: 32px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* ================= PAGE HEADER ================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+    gap: 15px;
+}
+
+.page-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    color: #18243a;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* BUTTON */
+
+.add-btn {
+    background: linear-gradient(110deg, #536dfe, #6754df);
+    border: none;
+    padding: 13px 21px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 5px 14px #536dfe30;
+    transition: .25s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-btn:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px #536dfe40;
+}
+
+/* ================= SUMMARY CARDS ================= */
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    height: 100%;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 12px #18243a05;
+    transition: .3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #18243a0c;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.blue {
+    background: #eaf0ff;
+    color: #536dfe;
+}
+
+.green {
+    background: #e5f8ef;
+    color: #19a875;
+}
+
+.purple {
+    background: #f0eaff;
+    color: #8957d9;
+}
+
+.summary-card small {
+    display: block;
+    color: #8792a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 5px 0 0;
+    color: #18243a;
+}
+
+/* ================= CLIENT TABLE ================= */
+
+.table-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #18243a05;
+}
+
+.panel-heading {
+    font-size: 15px;
+    font-weight: 800;
+    color: #18243a;
+}
+
+.panel-description {
+    font-size: 11px;
+    color: #98a3b4;
+    margin-top: 5px;
+}
+
+.table-search {
+    background: #f5f7fb;
+    border: 1px solid #edf0f6;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 12px;
+    outline: none;
+    width: 260px;
+    transition: .2s;
+}
+
+.table-search:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #536dfe15;
+}
+
+.table {
+    font-size: 12px;
+    margin-top: 20px;
+    white-space: nowrap;
+}
+
+.table thead th {
+    background: #f8f9fc;
+    color: #8995a8;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 16px 15px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 17px 15px;
+    border-color: #f0f2f7;
+    color: #536078;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tbody tr {
+    transition: .2s;
+}
+
+.table tbody tr:hover {
+    background: #fafbff;
+}
+
+.client-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: inline-grid;
+    place-items: center;
+    background: #edf1ff;
+    color: #536dfe;
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.client-name {
+    font-weight: 700;
+    color: #26334a;
+    font-size: 12px;
+}
+
+.client-company {
+    color: #536dfe !important;
+    font-weight: 600;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.edit-btn {
+    background: #fff4df;
+    color: #d99119;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.edit-btn:hover {
+    background: #ffebc4;
+    color: #b9780d;
+}
+
+.delete-btn {
+    background: #ffebef;
+    color: #dc526b;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #ffdce3;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #a1aabd;
+    font-size: 10px;
+    padding: 30px 0 10px;
+}
+
+/* ================= SUCCESS TOAST ================= */
+
+.success-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    min-width: 320px;
+    max-width: calc(100vw - 30px);
+    background: #ffffff;
+    padding: 17px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.13);
+    border-left: 4px solid #19b77a;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+    transition: opacity .4s ease,
+                transform .5s cubic-bezier(.2,.8,.2,1),
+                visibility .5s;
+}
+
+.success-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.success-icon {
+    width: 40px;
+    height: 40px;
+    background: #e5f8ef;
+    color: #19b77a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    animation: popIcon .4s ease;
+}
+
+.success-content strong {
+    display: block;
+    font-size: 13px;
+    color: #18243a;
+}
+
+.success-content small {
+    font-size: 11px;
+    color: #8994a7;
+}
+
+.toast-close {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #9aa4b5;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@keyframes popIcon {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ================= RESPONSIVE ================= */
+
+.mobile-toggle {
+    display: none;
+    border: none;
+    background: #f1f3f9;
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+@media(max-width:1000px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .mobile-toggle {
+        display: inline-block;
+    }
+
+    .content {
+        padding: 23px 18px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .table-panel {
+        padding: 15px;
+    }
+
+    .table-search {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .success-toast {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+        min-width: unset;
+    }
+
+    .brand {
+        padding-left: 5px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SUCCESS NOTIFICATION -->
+
+<div th:if="${successMessage}"
+     class="success-toast"
+     id="successToast">
+
+    <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div class="success-content">
+        <strong>Success!</strong>
+        <small th:text="${successMessage}">
+            Client saved successfully!
+        </small>
+    </div>
+
+    <button type="button"
+            class="toast-close"
+            onclick="closeToast()"
+            aria-label="Close notification">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- ULTRAKEY LOGO -->
+
+	<div class="brand">
+	    <div class="brand-symbol">U</div>
+
+	    <div class="brand-text">
+	        <div class="brand-name">ULTRA<span>KEY</span></div>
+	        <small>IT Solutions Pvt. Ltd.</small>
+	    </div>
+	</div>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <a href="/" class="nav-link-custom">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="/clients" class="nav-link-custom active">
+        <i class="fa-solid fa-users"></i>
+        Clients
+    </a>
+
+    <a href="/quotations" class="nav-link-custom">
+        <i class="fa-solid fa-file-signature"></i>
+        Quotations
+    </a>
+
+    <a href="/invoices" class="nav-link-custom">
+        <i class="fa-solid fa-file-invoice"></i>
+        Invoices
+    </a>
+
+    <a href="/payments" class="nav-link-custom">
+        <i class="fa-solid fa-wallet"></i>
+        Payments
+    </a>
+
+    <div class="menu-label">MANAGEMENT</div>
+
+    <a href="/reports" class="nav-link-custom">
+        <i class="fa-solid fa-chart-line"></i>
+        Reports
+    </a>
+
+    <a href="/settings" class="nav-link-custom">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+    </a>
+
+    <div class="sidebar-bottom">
+
+        <a href="/logout" class="nav-link-custom">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+        <div class="user-card">
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-info">
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <button class="mobile-toggle"
+                    type="button"
+                    onclick="document.getElementById('sidebar').classList.toggle('show')"
+                    aria-label="Toggle menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       placeholder="Search anything...">
+
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <button class="icon-button"
+                    type="button"
+                    aria-label="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+
+            </button>
+
+            <button class="icon-button"
+                    type="button"
+                    onclick="window.location.href='/settings'"
+                    aria-label="Settings">
+
+                <i class="fa-solid fa-gear"></i>
+
+            </button>
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Clients</h1>
+
+                <p>
+                    Manage your business relationships and customer information.
+                </p>
+
+            </div>
+
+            <a href="/clients/new" class="add-btn">
+
+                <i class="fa-solid fa-plus me-2"></i>
+                Add New Client
+
+            </a>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+
+                        <small>TOTAL CLIENTS</small>
+
+                        <h3 th:text="${#lists.size(clients)}">0</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <div>
+
+                        <small>REGISTERED CLIENTS</small>
+
+                        <h3 th:text="${#lists.size(clients)}">0</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-4">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon purple">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <div>
+
+                        <small>CLIENT MANAGEMENT</small>
+
+                        <h3>Active</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CLIENT TABLE -->
+
+        <div class="table-panel">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <div class="panel-heading">
+                        Client Directory
+                    </div>
+
+                    <div class="panel-description">
+                        View and manage all your registered clients.
+                    </div>
+
+                </div>
+
+                <input type="text"
+                       class="table-search"
+                       id="clientSearch"
+                       placeholder="Search clients...">
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle" id="clientsTable">
+
+                    <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>CLIENT NAME</th>
+                        <th>COMPANY</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>ADDRESS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="client : ${clients}" class="client-row">
+
+                        <td th:text="${client.id}">1</td>
+
+                        <td>
+
+                            <div class="d-flex align-items-center">
+
+                                <span class="client-avatar"
+                                      th:text="${#strings.isEmpty(client.name) ? '?' : #strings.substring(client.name,0,1).toUpperCase()}">
+                                    R
+                                </span>
+
+                                <span class="client-name"
+                                      th:text="${client.name}">
+                                    Client Name
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                        <td class="client-company"
+                            th:text="${client.company}">
+                            Company
+                        </td>
+
+                        <td th:text="${client.email}">
+                            Email
+                        </td>
+
+                        <td th:text="${client.phone}">
+                            Phone
+                        </td>
+
+                        <td th:text="${client.address}">
+                            Address
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a th:href="@{/clients/edit/{id}(id=${client.id})}"
+                                   class="edit-btn">
+
+                                    <i class="fa-solid fa-pen me-1"></i>
+                                    Edit
+
+                                </a>
+
+                                <form th:action="@{/clients/delete/{id}(id=${client.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this client?');">
+
+                                    <button type="submit" class="delete-btn">
+
+                                        <i class="fa-solid fa-trash me-1"></i>
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- EMPTY STATE -->
+
+                    <tr th:if="${#lists.isEmpty(clients)}">
+
+                        <td colspan="7" class="text-center py-5">
+
+                            <i class="fa-solid fa-users d-block mb-3"
+                               style="font-size:40px;color:#c5cde0;">
+                            </i>
+
+                            <strong>No clients found</strong>
+
+                            <p class="text-secondary small mt-2">
+                                Start by adding your first business client.
+                            </p>
+
+                            <a href="/clients/new"
+                               class="add-btn d-inline-flex mt-2">
+
+                                <i class="fa-solid fa-plus me-2"></i>
+                                Add First Client
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- SEARCH EMPTY STATE -->
+
+                    <tr id="noSearchResults" style="display:none;">
+
+                        <td colspan="7"
+                            class="text-center text-secondary py-4">
+
+                            No matching clients found.
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © 2026 ULTRAKEY IT Solutions Pvt. Ltd. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SUCCESS TOAST
+
+const toast = document.getElementById("successToast");
+
+let toastTimer;
+
+function closeToast() {
+
+    if (toast) {
+        toast.classList.remove("show");
+        clearTimeout(toastTimer);
+    }
+
+}
+
+if (toast) {
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+            toast.classList.add("show");
+        });
+
+    });
+
+    toastTimer = setTimeout(() => {
+        closeToast();
+    }, 3000);
+
+}
+
+// CLIENT SEARCH
+
+const searchInput = document.getElementById("clientSearch");
+
+if (searchInput) {
+
+    searchInput.addEventListener("input", function() {
+
+        const searchValue = this.value.toLowerCase().trim();
+
+        const rows = document.querySelectorAll(".client-row");
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+
+            const matches =
+                row.innerText.toLowerCase().includes(searchValue);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        const noResults = document.getElementById("noSearchResults");
+
+        if (noResults) {
+
+            noResults.style.display =
+                visibleCount === 0 && rows.length > 0 ? "" : "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
